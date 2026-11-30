@@ -3,6 +3,7 @@ import Image from '@layouts/components/Image.astro';
 import { render } from 'astro:content';
 import { formatReadingTime } from '@assets/utils/reading-time';
 import { getPosts } from '@assets/utils/posts';
+import { getTagHref } from '@assets/utils/tags';
 import Badge from '@layouts/components/Badge.astro';
 import Frame from '@layouts/frame.astro';
 import Prose from '@layouts/components/Prose.astro';
@@ -102,7 +103,7 @@ const breadcrumbs = [
         <ul>
           {post.data.tags.map((tag) => (
             <li>
-              <Tag href={`/tag/${encodeURIComponent(tag)}`} rel="tag">
+              <Tag href={getTagHref(tag)} rel="tag">
                 {tag}
               </Tag>
             </li>

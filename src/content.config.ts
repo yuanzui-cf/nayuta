@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
+import { getTagName } from '@assets/utils/tags';
 import { creativeCommonsLicenses } from '@type/copyright';
 
 const postsCollection = defineCollection({
@@ -31,7 +32,15 @@ const postsCollection = defineCollection({
       tags: z
         .array(z.string().trim().min(1, 'Tags must not be empty.'))
         .default([])
-        .transform((tags) => [...new Set(tags)]),
+        .transform((tags) => {
+          const seen = new Set<string>();
+          return tags.filter((tag) => {
+            const name = getTagName(tag);
+            if (seen.has(name)) return false;
+            seen.add(name);
+            return true;
+          });
+        }),
     }),
 });
 

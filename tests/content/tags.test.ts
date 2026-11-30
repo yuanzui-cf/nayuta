@@ -74,7 +74,7 @@ beforeAll(async () => {
   await writePost('older.md', {
     title: 'Older tagged article',
     publishDate: '2025-01-01',
-    tags: [' Astro ', 'Astro', '前端开发', 'CSS Grid'],
+    tags: [' astro ', 'ASTRO', 'Astro', '前端开发', 'CSS Grid'],
     description: 'Older article description.',
     cover: '/cover.png',
   });
@@ -121,10 +121,13 @@ test('renders ordered, trimmed, unique tag links after the article body', async 
   expect(
     await attributes(html, 'nav[aria-label="Post tags"] a', 'href'),
   ).toEqual([
-    '/tag/Astro',
+    '/tag/astro',
     '/tag/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91',
-    '/tag/CSS%20Grid',
+    '/tag/css%20grid',
   ]);
+  expect(html).toMatch(
+    /<a href="\/tag\/astro" rel="tag"[^>]*>\s*astro\s*<\/a>/,
+  );
   expect(await attributes(html, '.post-tags a', 'rel')).toEqual([
     'tag',
     'tag',
@@ -144,8 +147,8 @@ test.each(['untagged', 'empty-tags'])(
   },
 );
 
-test('archives include only matching posts, newest first, with no duplicates', async () => {
-  const html = await readPage('tag/Astro');
+test('archives merge tag spellings, newest first, with no duplicates', async () => {
+  const html = await readPage('tag/astro');
   expect(await attributes(html, '.post-summary h2 a', 'href')).toEqual([
     '/posts/newer',
     '/posts/older',
@@ -162,7 +165,7 @@ test('archives include only matching posts, newest first, with no duplicates', a
 test.each(['前端开发', 'CSS Grid'])(
   'builds a readable archive for %s',
   async (tag) => {
-    const html = await readPage(`tag/${tag}`);
+    const html = await readPage(`tag/${tag.toLowerCase()}`);
     expect(html).toContain(`Tag: ${tag}`);
     expect(await attributes(html, '.post-summary h2 a', 'href')).toEqual([
       '/posts/older',
@@ -170,24 +173,28 @@ test.each(['前端开发', 'CSS Grid'])(
   },
 );
 
-test('matches tags with case preserved', async () => {
-  expect(
-    await attributes(await readPage('tag/astro'), '.post-summary h2 a', 'href'),
-  ).toEqual(['/posts/newer']);
+test('generates one lowercase archive for all spellings', async () => {
+  const archives = await Array.fromAsync(
+    new Bun.Glob('tag/*/index.html').scan(join(fixtureRoot, 'dist')),
+  );
+  expect(archives.sort()).toEqual([
+    'tag/astro/index.html',
+    'tag/css grid/index.html',
+    'tag/前端开发/index.html',
+  ]);
 });
 
 test('the tag cloud links to real, distinct tags', async () => {
-  const links = await attributes(
-    await readPage('posts/older'),
-    '.left-region .tag-cloud a',
-    'href',
-  );
+  const html = await readPage('posts/older');
+  const links = await attributes(html, '.left-region .tag-cloud a', 'href');
   expect(links).toEqual([
-    '/tag/Astro',
-    '/tag/CSS%20Grid',
     '/tag/astro',
+    '/tag/css%20grid',
     '/tag/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91',
   ]);
+  expect(html).toMatch(
+    /<a href="\/tag\/astro" class="tag-item"[^>]*>\s*Astro\s*<\/a>/,
+  );
 });
 
 test('the shared post list keeps all posts in descending date order', async () => {

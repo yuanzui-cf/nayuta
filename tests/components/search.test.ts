@@ -398,7 +398,7 @@ test.skipIf(!chrome)(
         ),
       ).toBe('Excluded published article');
 
-      await navigate(browser, defaults.server, '/tag/ExcludedFromSearch');
+      await navigate(browser, defaults.server, '/tag/excludedfromsearch');
       expect(
         await evaluate<string>(
           browser,

@@ -144,12 +144,12 @@ test('excludes draft posts from the /posts listing in production build', async (
 
 test('excludes draft-only tags from static tag routes and tag cloud', async () => {
   const secretTagPageExists = await Bun.file(
-    join(fixtureRoot, 'dist/tag/SecretTag/index.html'),
+    join(fixtureRoot, 'dist/tag/secrettag/index.html'),
   ).exists();
   expect(secretTagPageExists).toBe(false);
 
   const astroTagPageExists = await Bun.file(
-    join(fixtureRoot, 'dist/tag/Astro/index.html'),
+    join(fixtureRoot, 'dist/tag/astro/index.html'),
   ).exists();
   expect(astroTagPageExists).toBe(true);
 
@@ -158,8 +158,8 @@ test('excludes draft-only tags from static tag routes and tag cloud', async () =
     '.left-region .tag-cloud a',
     'href',
   );
-  expect(tagCloudLinks).toEqual(['/tag/Astro', '/tag/Release']);
-  expect(tagCloudLinks).not.toContain('/tag/SecretTag');
+  expect(tagCloudLinks).toEqual(['/tag/astro', '/tag/release']);
+  expect(tagCloudLinks).not.toContain('/tag/secrettag');
 });
 
 test('excludes draft posts from recent posts widget', async () => {
