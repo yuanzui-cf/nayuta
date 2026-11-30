@@ -161,8 +161,12 @@ Article content here...
 
 Set `draft: true` to preview a post in development while excluding it from the
 production site. Set `exclude_in_search: true` to keep a published post and its
-archive links while omitting it from the Pagefind index. Tags produce archive
-links at `/tag/<name>`.
+archive links while omitting it from the Pagefind index.
+
+Post tags are case-insensitive. `Astro` and `astro` share the archive at
+`/tag/astro`, and posts display their original tag spelling. If you have published
+mixed-case tag URLs, configure redirects on your host, for example from
+`/tag/Astro` to `/tag/astro`.
 
 To license an individual post, add `copyright` to its front matter:
 
@@ -281,9 +285,8 @@ Paths retain filename case. An optional `slug: published/path` overrides the URL
 without changing where the theme finds sidebars or relative assets. Duplicate
 standalone URLs, including different file formats, fail with the source paths.
 The homepage dispatcher and generated system routes take priority over content
-pages: `pages/posts.mdx` cannot replace the archive, and the build reports the
-ignored route without failing. Only URLs actually emitted by system routes win;
-this does not reserve every possible URL below `/posts` or `/tag`.
+pages. The build reports ignored content routes as warnings. This applies where
+a system page is generated, including case variants of generated tag archives.
 
 All `assets/` directories and underscore-prefixed files/directories are excluded
 from page and post discovery. Resource files remain importable, including relative

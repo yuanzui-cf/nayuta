@@ -55,7 +55,9 @@ beforeAll(async () => {
   for (let number = 23; number >= 1; number--) {
     const id = number === 1 ? '2' : `post-${String(number).padStart(2, '0')}`;
     const tags =
-      number % 2 === 0 ? ['Astro', 'CSS Grid', '前端开发', '2026'] : [];
+      number % 2 === 0
+        ? [number % 4 === 0 ? 'astro' : 'Astro', 'CSS Grid', '前端开发', '2026']
+        : [];
     if (number === 1) tags.push('Solo');
     const metadata = {
       title: `Article ${number}`,
@@ -188,7 +190,7 @@ test('first and last pages expose valid previous/next boundaries and page titles
   expect(await readPage('posts/2')).toContain('<title>Article 1');
 });
 
-test.each(['Astro', 'CSS Grid', '前端开发', '2026'])(
+test.each(['astro', 'css grid', '前端开发', '2026'])(
   'paginates the %s tag independently with navigable encoded links',
   async (tag) => {
     const links: string[] = [];
@@ -205,6 +207,15 @@ test.each(['Astro', 'CSS Grid', '前端开发', '2026'])(
           ? []
           : [`/tag/${encodeURIComponent(tag)}/page/${number + 1}`],
       );
+      if (number === 2) {
+        const archiveHref = `/tag/${encodeURIComponent(tag)}`;
+        expect(await attributes(html, 'main .breadcrumbs a', 'href')).toEqual([
+          '/',
+          '/posts',
+          archiveHref,
+          `${archiveHref}/page/2`,
+        ]);
+      }
     }
     expect(links).toEqual(
       Array.from(
@@ -236,7 +247,7 @@ test('all archive navigation links point to generated HTML', async () => {
 });
 
 test('single and empty lists hide pagination, and empty lists remain readable', async () => {
-  const solo = await readPage('tag/Solo');
+  const solo = await readPage('tag/solo');
   expect(await attributes(solo, '.post-summary h2 a', 'href')).toEqual([
     '/posts/2',
   ]);
@@ -254,8 +265,8 @@ test('invalid, duplicate first, out-of-range, and draft-only archive routes are 
     'posts/page/1.5',
     'posts/page/nope',
     'posts/page/9',
-    'tag/Astro/page/5',
-    'tag/DraftOnly',
+    'tag/astro/page/5',
+    'tag/draftonly',
   ]) {
     expect(
       await Bun.file(join(fixtureRoot, 'dist', path, 'index.html')).exists(),

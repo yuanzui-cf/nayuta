@@ -1,10 +1,12 @@
 ---
-import { getPosts } from '@assets/utils/posts';
+import { getPosts, sortPosts } from '@assets/utils/posts';
+import { getTagHref, groupPostsByTag } from '@assets/utils/tags';
 import Tag from '@layouts/components/Tag.astro';
 import Widget from '@widgets/sidebar/Widget.astro';
 
-const posts = await getPosts();
-const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
+const tags = [...groupPostsByTag(sortPosts(await getPosts())).values()]
+  .map(({ label }) => label)
+  .sort();
 ---
 
 {
@@ -12,7 +14,7 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
     <Widget title="Tags Cloud">
       <div class="tag-cloud">
         {tags.map((tag) => (
-          <Tag href={`/tag/${encodeURIComponent(tag)}`}>{tag}</Tag>
+          <Tag href={getTagHref(tag)}>{tag}</Tag>
         ))}
       </div>
     </Widget>

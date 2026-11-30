@@ -28,9 +28,9 @@ segments. It does not change asset or sidebar resolution.
 
 Duplicate authored page URLs fail with both source paths. Native Astro system
 routes take precedence when they emit the same URL, producing a build warning
-for the ignored content route. This applies to actual generated URLs, not every
-possible path below `/posts` or `/tag`. Preserve this distinction when changing
-route validation.
+for the ignored content route. Tag archives also take precedence over case
+variants of their generated paths. Other paths below `/posts` or `/tag` remain
+available to authored pages.
 
 Every content loader and Astro discovery glob excludes `assets/` directories
 and underscore-prefixed files/directories. These resources remain importable but
@@ -152,11 +152,12 @@ sidebars, navigation, copyright cards, and tag controls. Both development and
 production index rendered HTML, so Markdown and MDX share the same search path.
 See [Search](search.md) for index generation and query behavior.
 
-Tags are trimmed, nonempty, case-sensitive strings. Duplicate names are removed
-while author order is retained. Tag URLs encode spaces and non-Latin characters;
-labels retain their original text. Post detail renders tags after the body,
-outside prose styling, and omits an empty tag bar. Friend-card tags are unrelated
-to post archives.
+Tags are trimmed, nonempty strings. Lowercase names in Unicode NFC identify both
+the tags and their archives. Each post keeps the first spelling in author order.
+The archive title and tag cloud use the spelling from the first visible post in
+archive order. Tag URLs encode spaces and non-Latin characters. Post detail
+renders tags after the body, outside prose styling, and omits an empty tag bar.
+Friend-card tags belong to the friend template.
 
 Post copyright cards are disabled when no copyright settings are provided; the
 checked-in `src/config.ts` enables them. Site configuration can set
@@ -169,9 +170,9 @@ canonical permalink, and official license link. It applies only to posts, not
 standalone pages or the site footer.
 
 `sortPosts()` orders by descending publication date, then content ID for ties.
-Filter and sort before pagination. Keep tag grouping and widget queries in their
-consuming `.astro` files. See [Components and pagination](components.md) for archive
-URLs and list contracts.
+Filter and sort before pagination. Tag archives and the tag cloud share the tag
+grouping in `@assets/utils/tags`. See [Components and pagination](components.md)
+for archive URLs and list contracts.
 
 ## Reading Time
 

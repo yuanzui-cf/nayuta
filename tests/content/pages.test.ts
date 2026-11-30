@@ -298,6 +298,10 @@ const { entry, headings, isHome } = Astro.props;
       markdown('System conflict', `USER-CONFLICT-${path}`),
     );
   }
+  await write(
+    'pages/tag/Fixtures/page/3.md',
+    markdown('Custom tag page', 'AUTHORED-TAG-PAGE'),
+  );
   const configPath = join(fixtureRoot, 'src/config.ts');
   await Bun.write(
     configPath,
@@ -435,11 +439,14 @@ test('system routes win without failing the build, including archives and homepa
     'posts',
     'posts/bundle',
     'posts/page/2',
-    'tag/Fixtures',
-    'tag/Fixtures/page/2',
+    'tag/fixtures',
+    'tag/fixtures/page/2',
   ]) {
     expect(await html(path)).not.toContain('USER-CONFLICT-');
   }
+  expect(await html('tag/fixtures')).toContain('Tag: Fixtures');
+  expect(await html('tag/fixtures/page/2')).toContain('Tag: Fixtures');
+  expect(await html('tag/Fixtures/page/3')).toContain('AUTHORED-TAG-PAGE');
   expect(buildOutput).toContain('higher priority route');
 });
 
@@ -463,7 +470,7 @@ test('uses local sidebars independently, otherwise root defaults, without ancest
     'projects',
     'no-right-yet',
     'posts',
-    'tag/Fixtures',
+    'tag/fixtures',
   ]) {
     const document = await html(path);
     expect(document).toContain('ROOT-LEFT');
@@ -685,7 +692,7 @@ test('root right content reaches pages and system pages, while local right repla
     'about',
     'projects',
     'posts',
-    'tag/Fixtures',
+    'tag/fixtures',
     'published/elsewhere',
     'a/b/c/deeper',
   ]) {

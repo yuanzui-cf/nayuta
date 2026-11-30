@@ -1,14 +1,46 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { getContentPages } from '@assets/utils/pages';
+import { getPageUrl } from '@assets/utils/pagination';
+import { getPosts } from '@assets/utils/posts';
+import { getTagName, groupPostsByTag } from '@assets/utils/tags';
 import Template from '@layouts/template.astro';
-export const getStaticPaths = (async () =>
-  (await getContentPages())
+import config from '~/config';
+
+export const getStaticPaths = (async () => {
+  const pages = (await getContentPages())
     .filter((page) => !page.isHome)
     .map((page) => ({
-      params: { slug: page.slug || undefined },
+      page,
+      tagPath: /^tag\/([^/]+)(?:\/page\/([1-9]\d*))?$/i.exec(page.slug),
+    }));
+  const tags = pages.some(({ tagPath }) => tagPath)
+    ? groupPostsByTag(await getPosts())
+    : undefined;
+
+  return pages.map(({ page, tagPath }) => {
+    let slug = page.slug;
+    if (tagPath && tags) {
+      const [, tagName, pageNumber] = tagPath;
+      const name = getTagName(decodeURIComponent(tagName));
+      const tag = tags.get(name);
+      const number = Number(pageNumber ?? 1);
+      const pageSize = config.postsPerPage ?? 10;
+      if (
+        tag &&
+        (!pageNumber ||
+          (number > 1 && number <= Math.ceil(tag.posts.length / pageSize)))
+      ) {
+        // Give Astro the same path so it applies the system route's priority.
+        slug = getPageUrl(`tag/${name}`, number);
+      }
+    }
+    return {
+      params: { slug: slug || undefined },
       props: { page },
-    }))) satisfies GetStaticPaths;
+    };
+  });
+}) satisfies GetStaticPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page } = Astro.props;
 ---

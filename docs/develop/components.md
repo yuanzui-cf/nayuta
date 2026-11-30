@@ -35,14 +35,15 @@ sidebars so desktop and drawer instances follow the same resolution rules.
 Post and tag archives use `[...page].astro` routes with `paginateList()` from
 `@assets/utils/pagination`, which adapts Astro's native `paginate()`.
 
-| Archive   | First page    | Later pages          |
-| --------- | ------------- | -------------------- |
-| All posts | `/posts`      | `/posts/page/2`      |
-| A tag     | `/tag/<name>` | `/tag/<name>/page/2` |
+| Archive   | First page   | Later pages         |
+| --------- | ------------ | ------------------- |
+| All posts | `/posts`     | `/posts/page/2`     |
+| A tag     | `/tag/astro` | `/tag/astro/page/2` |
 
 `config.postsPerPage` must be a positive integer and defaults to 10. Apply
-`getPosts()` and `sortPosts()` before slicing; tag routes group sorted posts in
-one pass before paginating each group. Out-of-range pages have no generated route.
+`getPosts()` and `sortPosts()` before slicing. Tag routes group sorted posts by
+lowercase name in one pass before paginating each group. Out-of-range pages have
+no generated route.
 
 Import `PostList` from `@layouts/widgets/post-list/PostList.astro`. Its default
 static mode accepts `page: Page<CollectionEntry<'posts'>>` and renders only
