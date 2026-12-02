@@ -2,9 +2,11 @@
 
 [< Development guide](index.md)
 
-Nayuta pairs compact, monospace interface elements with larger reading text.
-Use restrained borders, muted metadata, and clear spacing to keep articles and
-personal content prominent. Color accents identify links and interaction states.
+Nayuta pairs monospace interface elements and reading prose on a single converged
+typography scale, using color contrast, font weight, and line height to
+distinguish primary reading content from supporting navigation. Use restrained
+borders, muted metadata, and clear spacing to keep articles and personal content
+prominent. Color accents identify links and interaction states.
 
 The current visual reference is
 [global.css](../../src/assets/styles/global.css), the
@@ -54,20 +56,27 @@ Use labels, shape, or position alongside color to communicate state.
 that order. `--ny-font-prose` and `--ny-font-code` currently share this stack.
 The fonts are loaded from Google Fonts, with system monospace fallbacks.
 
-| Role                              | Size token                   | Current size                              | Line height        |
-| --------------------------------- | ---------------------------- | ----------------------------------------- | ------------------ |
-| Body prose and post summaries     | `--ny-font-size-prose`       | `1rem`                                    | `1.75`             |
-| Page titles and prose `h1`        | `--ny-font-size-title`       | `1.75rem`; `1.5rem` at widths up to 768px | `1.2`              |
-| Prose `h2` and post-list titles   | `--ny-font-size-heading`     | `1.375rem`                                | `1.4`              |
-| Prose `h3`                        | `--ny-font-size-subheading`  | `1.125rem`                                | `1.4`              |
-| Prose `h4`–`h6`                   | `--ny-font-size-prose`       | `1rem`                                    | `1.4`              |
-| Tables, code blocks, and captions | `--ny-font-size-prose-small` | `0.875rem`                                | `1.6`              |
-| Reading metadata and pagination   | `--ny-font-size-meta`        | `0.8125rem`                               | Component-specific |
-| Default interface text            | `--ny-font-size-ui`          | `0.8125rem`                               | `1.5`              |
-| Small interface labels            | `--ny-font-size-ui-small`    | `0.75rem`                                 | Component-specific |
-| Sidebar metadata and breadcrumbs  | `--ny-font-size-ui-meta`     | `0.6875rem`                               | Component-specific |
-| Footer and micro labels           | `--ny-font-size-ui-micro`    | `0.625rem`                                | Component-specific |
-| Profile name                      | `--ny-font-size-ui-title`    | `1.25rem`                                 | Inherited          |
+All semantic interface and reading tokens map onto a shared base scale
+(`--ny-font-size-xs` `0.75rem`, `--ny-font-size-sm` `0.8125rem`,
+`--ny-font-size-md` `0.875rem`, `--ny-font-size-base` `0.9375rem`,
+`--ny-font-size-lg` `1.0625rem`, `--ny-font-size-xl` `1.25rem`,
+`--ny-font-size-2xl` `1.625rem`, and `--ny-font-size-display` `2.5rem`):
+
+| Role                                                 | Size token                   | Current size                                 | Line height        |
+| ---------------------------------------------------- | ---------------------------- | -------------------------------------------- | ------------------ |
+| Body prose and post summaries                        | `--ny-font-size-prose`       | `0.9375rem`                                  | `1.75`             |
+| Page titles and prose `h1`                           | `--ny-font-size-title`       | `1.625rem`; `1.375rem` at widths up to 768px | `1.2`              |
+| Prose `h2` and post-list titles                      | `--ny-font-size-heading`     | `1.25rem`                                    | `1.4`              |
+| Prose `h3`                                           | `--ny-font-size-subheading`  | `1.0625rem`                                  | `1.4`              |
+| Prose `h4`–`h6`                                      | `--ny-font-size-prose`       | `0.9375rem`                                  | `1.4`              |
+| Tables, code blocks, and captions                    | `--ny-font-size-prose-small` | `0.875rem`                                   | `1.6`              |
+| Reading metadata, breadcrumbs, and pagination        | `--ny-font-size-meta`        | `0.8125rem`                                  | Component-specific |
+| Default interface text and sidebar navigation/TOC    | `--ny-font-size-ui`          | `0.875rem`                                   | `1.5`              |
+| Small interface labels (widget headers, status rows) | `--ny-font-size-ui-small`    | `0.8125rem`                                  | Component-specific |
+| Interface controls and supporting metadata           | `--ny-font-size-ui-meta`     | `0.8125rem`                                  | Component-specific |
+| Footer, tags, sidebar dates, and micro labels        | `--ny-font-size-ui-micro`    | `0.75rem`                                    | Component-specific |
+| Profile name                                         | `--ny-font-size-ui-title`    | `1.25rem`                                    | Inherited          |
+| Control icons                                        | `--ny-font-size-icon`        | `0.875rem`                                   | Component-specific |
 
 The corresponding line-height tokens are `--ny-line-height-prose`,
 `--ny-line-height-title`, `--ny-line-height-heading`, `--ny-line-height-compact`,
@@ -75,11 +84,13 @@ and `--ny-line-height-ui`. Interface letter spacing is `-0.01em`.
 The special `.post-heading-huge` treatment uses `--ny-font-size-display`
 (`2.5rem`), uppercase text, and a tight `1.1` line height.
 
-Keep the compact UI scale separate from the reading scale. Prose paragraphs have
-a `1.125em` bottom margin. Level-two headings use 32px above, 12px below, and a
-thin bottom divider; level-three headings use 24px above and 8px below. Levels
-five and six are progressively muted, with uppercase treatment at level six.
-Inline links, emphasis, and code retain the surrounding text size.
+UI and reading regions share this converged scale and establish hierarchy
+through text color (`--ny-color-text` vs. muted/subtle tones), font weight, and
+rhythm (`1.5`/`1.55` in sidebars vs. `1.75` in reading prose). Prose paragraphs
+have a `1.125em` bottom margin. Level-two headings use 32px above, 12px below,
+and a thin bottom divider; level-three headings use 24px above and 8px below.
+Levels five and six are progressively muted, with uppercase treatment at level
+six. Inline links, emphasis, and code retain the surrounding text size.
 
 ## Spacing and Shape
 
@@ -89,20 +100,20 @@ The shared spacing scale is `--ny-space-1` through `--ny-space-6`: 4, 8, 12, 16,
 compact controls use small or extra-small radii.
 
 Favor thin borders and whitespace over large shadows. Sidebar sections use a
-compact header and bottom divider. Buttons have a 28px base height, a subtle
+compact header and bottom divider. Buttons have a 30px base height, a subtle
 surface fill, and a primary fill on hover. The current styles use local shadow
 and transition values; there is no shared shadow, timing, or z-index token scale.
 
 ## Responsive Composition
 
-The frame has a flexible main column, an optional 250px left column
-(`--ny-layout-left-width`), and an optional 200px right column
+The frame has a flexible main column, an optional 264px left column
+(`--ny-layout-left-width`), and an optional 220px right column
 (`--ny-layout-right-width`). Outer inline padding is `clamp(24px, 5vw, 64px)`,
 block padding is `clamp(28px, 6vh, 56px)`, and column gaps are
 `clamp(24px, 4vw, 48px)`.
 
 `--ny-layout-page-max-width` is 1920px; the frame adds gaps and outer padding to
-its container limit. The main region is capped at 1670px, or 1470px when the right
+its container limit. The main region is capped at 1656px, or 1436px when the right
 column is visible. Although `--ny-layout-main-width` is declared as
 `minmax(0, 680px)`, the current frame does not use it.
 
