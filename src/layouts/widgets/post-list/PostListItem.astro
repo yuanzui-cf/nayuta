@@ -29,21 +29,23 @@ const template = !item;
       </div>
     )
   }
-  <h2 class="post-title">
-    {(item?.draft || template) && <Badge variant="draft">Draft</Badge>}
-    <a href={item?.href}>{item?.title}</a>
-  </h2>
-  <div class="post-meta">
-    <span data-published>Published: {item?.publishDate}</span>
-    <span data-reading
-      >Reading: {item && formatReadingTime(item.readingTimeMinutes)}</span
-    >
+  <div class="post-content">
+    <h2 class="post-title">
+      {(item?.draft || template) && <Badge variant="draft">Draft</Badge>}
+      <a href={item?.href}>{item?.title}</a>
+    </h2>
+    <div class="post-meta">
+      <span data-published>Published: {item?.publishDate}</span>
+      <span data-reading
+        >Reading: {item && formatReadingTime(item.readingTimeMinutes)}</span
+      >
+    </div>
+    {
+      (item?.description || template) && (
+        <p class="post-description">{item?.description}</p>
+      )
+    }
   </div>
-  {
-    (item?.description || template) && (
-      <p class="post-description">{item?.description}</p>
-    )
-  }
 </article>
 
 <style>
@@ -51,6 +53,15 @@ const template = !item;
     overflow-wrap: anywhere;
     border-bottom: 1px solid var(--ny-color-border);
     padding-bottom: var(--ny-space-6);
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--ny-space-6);
+  }
+
+  .post-content {
+    flex: 1 1 0%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: calc(var(--ny-space-3) / 2);
@@ -100,18 +111,20 @@ const template = !item;
   }
 
   .post-cover-container {
-    width: 100%;
+    flex: 0 0 auto;
+    width: clamp(180px, 30%, 280px);
     border-radius: var(--ny-radius-md);
     overflow: hidden;
     border: 1px solid var(--ny-color-border);
     aspect-ratio: 16 / 9;
-    margin-bottom: var(--ny-space-3);
+    margin-bottom: 0;
     background-color: var(--ny-color-surface-container);
   }
 
   .post-cover-container :global(nayuta-image) {
     display: block;
     width: 100%;
+    height: 100%;
     border: none;
     border-radius: 0;
   }
@@ -132,5 +145,22 @@ const template = !item;
     line-height: var(--ny-line-height-prose);
     margin-top: var(--ny-space-2);
     margin-bottom: 0;
+  }
+
+  @media (max-width: 1120px) {
+    .post-summary {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--ny-space-4);
+    }
+
+    .post-cover-container {
+      width: 100%;
+    }
+
+    .post-content {
+      flex: none;
+      width: 100%;
+    }
   }
 </style>

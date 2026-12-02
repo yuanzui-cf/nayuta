@@ -140,6 +140,9 @@ control respects bottom and right safe-area insets.
   background. Nested quotes remain visually distinct.
 - Images stay within the reading region and retain their aspect ratio. Captions
   are smaller, muted, centered, and italic.
+- Post-list summaries place 16:9 covers to the left of text content above 1120px
+  (clamped to `180–280px`) and stack full-width above content at `1120px` and
+  below; summaries without covers span the full column width.
 - Post copyright cards sit after article prose in a quiet bordered surface with
   compact UI text. Their metadata and links must wrap on narrow viewports.
 - Tables and code blocks scroll horizontally within their own region. Table

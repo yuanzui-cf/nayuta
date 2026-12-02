@@ -50,11 +50,12 @@ beforeAll(async () => {
       false,
     ],
     ['second', 'Second article', '2026-01-01', './local.svg', false],
+    ['third', 'Third article without cover', '2025-12-01', undefined, false],
     ['draft', 'Hidden draft fixture', '2026-03-01', '/cover.svg', true],
   ] as const) {
     await Bun.write(
       join(fixtureRoot, 'src/content/posts', `${id}.md`),
-      `---\n${JSON.stringify({ title, publishDate, cover, draft, description: 'A readable summary for both renderers.' })}\n---\n\nArticle body.\n`,
+      `---\n${JSON.stringify({ title, publishDate, ...(cover ? { cover } : {}), draft, description: 'A readable summary for both renderers.' })}\n---\n\nArticle body.\n`,
     );
   }
   const cover =
@@ -228,3 +229,165 @@ for (const width of [390, 800, 1280]) {
     );
   }
 }
+
+test.skipIf(!chrome)(
+  'browser: archive cover placement adapts across 768px and 1120px tiers with and without JavaScript',
+  async () => {
+    const profile = await mkdtemp(join(fixtureRoot, 'chrome-'));
+    const browser = await openChromium(chrome!, profile);
+    async function evaluate(expression: string) {
+      const result = await browser.send('Runtime.evaluate', {
+        expression,
+        returnByValue: true,
+        awaitPromise: true,
+      });
+      if (result.exceptionDetails) {
+        throw new Error(JSON.stringify(result.exceptionDetails));
+      }
+      return result.result.value;
+    }
+    try {
+      await browser.send('Page.enable');
+      await browser.send('Emulation.setDeviceMetricsOverride', {
+        width: 1920,
+        height: 900,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      await browser.send('Page.navigate', { url: `${server.url}posts/` });
+      for (let attempt = 0; attempt < 100; attempt++) {
+        const ready = await evaluate(
+          `document.readyState === 'complete' && document.querySelectorAll('.post-summary').length === 3`,
+        );
+        if (ready) break;
+        await Bun.sleep(50);
+      }
+
+      for (const width of [390, 768, 769, 1120, 1121, 1920]) {
+        await browser.send('Emulation.setDeviceMetricsOverride', {
+          width,
+          height: 900,
+          deviceScaleFactor: 1,
+          mobile: false,
+        });
+        await evaluate(
+          `new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))`,
+        );
+        const metrics = (await evaluate(`(() => {
+          const items = [...document.querySelectorAll('.post-summary')];
+          const first = items[0];
+          const third = items[2];
+          return {
+            count: items.length,
+            scrollWidth: document.documentElement.scrollWidth,
+            covered: {
+              summary: first.getBoundingClientRect().toJSON(),
+              cover: first.querySelector('.post-cover-container').getBoundingClientRect().toJSON(),
+              content: first.querySelector('.post-content').getBoundingClientRect().toJSON(),
+            },
+            coverless: {
+              hasCover: Boolean(third.querySelector('.post-cover-container')),
+              summary: third.getBoundingClientRect().toJSON(),
+              content: third.querySelector('.post-content').getBoundingClientRect().toJSON(),
+            },
+          };
+        })()`)) as {
+          count: number;
+          scrollWidth: number;
+          covered: {
+            summary: DOMRect;
+            cover: DOMRect;
+            content: DOMRect;
+          };
+          coverless: {
+            hasCover: boolean;
+            summary: DOMRect;
+            content: DOMRect;
+          };
+        };
+
+        expect(metrics.count).toBe(3);
+        expect(metrics.scrollWidth).toBeLessThanOrEqual(width);
+        const { summary, cover, content } = metrics.covered;
+        expect(Math.abs(cover.width / cover.height - 16 / 9)).toBeLessThan(
+          0.05,
+        );
+
+        if (width > 1120) {
+          expect(cover.right).toBeLessThanOrEqual(content.left + 1);
+          expect(Math.abs(cover.top - content.top)).toBeLessThanOrEqual(2);
+          expect(cover.width).toBeGreaterThanOrEqual(179);
+          expect(cover.width).toBeLessThanOrEqual(281);
+        } else {
+          expect(cover.bottom).toBeLessThanOrEqual(content.top + 1);
+          expect(Math.abs(cover.width - summary.width)).toBeLessThanOrEqual(2);
+        }
+
+        expect(metrics.coverless.hasCover).toBe(false);
+        expect(
+          Math.abs(
+            metrics.coverless.content.width - metrics.coverless.summary.width,
+          ),
+        ).toBeLessThanOrEqual(2);
+      }
+
+      await browser.send('Emulation.setScriptExecutionDisabled', {
+        value: true,
+      });
+      for (const width of [1280, 1120, 768]) {
+        await browser.send('Emulation.setDeviceMetricsOverride', {
+          width,
+          height: 900,
+          deviceScaleFactor: 1,
+          mobile: false,
+        });
+        await browser.send('Page.navigate', { url: `${server.url}posts/` });
+        for (let attempt = 0; attempt < 100; attempt++) {
+          const ready = await evaluate(
+            `document.readyState === 'complete' && document.querySelector('.post-summary img')?.complete`,
+          );
+          if (ready) break;
+          await Bun.sleep(50);
+        }
+        const noJs = (await evaluate(`(() => {
+          const first = document.querySelector('.post-summary');
+          return {
+            scrollWidth: document.documentElement.scrollWidth,
+            opacity: getComputedStyle(first.querySelector('img')).opacity,
+            summary: first.getBoundingClientRect().toJSON(),
+            cover: first.querySelector('.post-cover-container').getBoundingClientRect().toJSON(),
+            content: first.querySelector('.post-content').getBoundingClientRect().toJSON(),
+          };
+        })()`)) as {
+          scrollWidth: number;
+          opacity: string;
+          summary: DOMRect;
+          cover: DOMRect;
+          content: DOMRect;
+        };
+
+        expect(noJs.scrollWidth).toBeLessThanOrEqual(width);
+        expect(noJs.opacity).toBe('1');
+        expect(
+          Math.abs(noJs.cover.width / noJs.cover.height - 16 / 9),
+        ).toBeLessThan(0.05);
+        if (width > 1120) {
+          expect(noJs.cover.right).toBeLessThanOrEqual(noJs.content.left + 1);
+          expect(
+            Math.abs(noJs.cover.top - noJs.content.top),
+          ).toBeLessThanOrEqual(2);
+          expect(noJs.cover.width).toBeGreaterThanOrEqual(179);
+          expect(noJs.cover.width).toBeLessThanOrEqual(281);
+        } else {
+          expect(noJs.cover.bottom).toBeLessThanOrEqual(noJs.content.top + 1);
+          expect(
+            Math.abs(noJs.cover.width - noJs.summary.width),
+          ).toBeLessThanOrEqual(2);
+        }
+      }
+    } finally {
+      await browser.close();
+    }
+  },
+  30_000,
+);
