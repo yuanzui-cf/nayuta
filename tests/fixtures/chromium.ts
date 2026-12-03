@@ -23,7 +23,7 @@ export async function openChromium(executable: string, profile: string) {
     for (let attempt = 0; !endpoint; attempt++) {
       const stderr = await Bun.file(join(profile, 'chrome-stderr.log')).text();
       endpoint = stderr.match(/DevTools listening on (ws:\/\/[^\s]+)/)?.[1];
-      if (attempt >= 100)
+      if (!endpoint && attempt >= 200)
         throw new Error('Chromium did not open a debugging port: ' + stderr);
       if (!endpoint) await Bun.sleep(50);
     }

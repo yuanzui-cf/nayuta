@@ -144,12 +144,12 @@ const mySiteLogo = mySite ? mySite.avatar : null;
 
 <style>
   .friend-page {
-    font-size: var(--ny-font-size-prose);
+    font-size: var(--ny-font-size-6);
     line-height: var(--ny-line-height-prose);
     overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: var(--ny-space-9);
   }
 
   .page-header {
@@ -158,8 +158,8 @@ const mySiteLogo = mySite ? mySite.avatar : null;
   }
 
   .page-title {
-    font-size: var(--ny-font-size-title);
-    font-weight: 700;
+    font-size: var(--ny-font-size-11);
+    font-weight: var(--ny-font-weight-bold);
     color: var(--ny-color-text);
     line-height: var(--ny-line-height-title);
     margin: 0;
@@ -172,7 +172,7 @@ const mySiteLogo = mySite ? mySite.avatar : null;
   .friend-section {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--ny-space-4);
   }
 
   .section-header {
@@ -181,18 +181,18 @@ const mySiteLogo = mySite ? mySite.avatar : null;
     gap: var(--ny-space-2) var(--ny-space-4);
     align-items: baseline;
     justify-content: space-between;
-    border-bottom: 1px solid var(--ny-color-border);
-    padding-bottom: 8px;
+    border-bottom: var(--ny-border);
+    padding-bottom: var(--ny-space-2);
   }
 
   .section-title {
-    font-size: var(--ny-font-size-heading);
+    font-size: var(--ny-font-size-9);
     line-height: var(--ny-line-height-heading);
-    font-weight: 700;
+    font-weight: var(--ny-font-weight-bold);
     color: var(--ny-color-text);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ny-space-2);
     margin: 0;
   }
 
@@ -202,7 +202,7 @@ const mySiteLogo = mySite ? mySite.avatar : null;
   }
 
   .section-count {
-    font-size: var(--ny-font-size-meta);
+    font-size: var(--ny-font-size-4);
     line-height: var(--ny-line-height-compact);
     color: var(--ny-color-text-subtle);
     font-family: var(--ny-font-code);
@@ -211,48 +211,56 @@ const mySiteLogo = mySite ? mySite.avatar : null;
   .friends-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 16px;
+    gap: var(--ny-space-4);
   }
 
   .exchange-section {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--ny-space-4);
   }
 
   .my-site-info-card {
     background-color: var(--ny-color-surface-container);
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-card-border-width) var(--ny-border-style)
+      var(--ny-color-border);
     border-radius: var(--ny-radius-md);
-    padding: 16px 20px;
+    box-shadow: var(--ny-card-shadow);
+    padding: var(--ny-space-4) var(--ny-space-5);
   }
 
   .site-info-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    font-size: var(--ny-font-size-prose);
+    gap: var(--ny-space-2-5);
+    font-size: var(--ny-font-size-6);
   }
 
   .info-row {
     display: flex;
     align-items: baseline;
-    gap: 14px;
+    gap: var(--ny-space-3-5);
     line-height: var(--ny-line-height-prose);
   }
 
   .info-label {
     width: 120px;
     flex-shrink: 0;
-    font-weight: 600;
+    font-weight: var(--ny-font-weight-semibold);
     color: var(--ny-color-text-muted);
     font-family: var(--ny-font-code);
-    font-size: var(--ny-font-size-prose-small);
+    font-size: var(--ny-font-size-5);
   }
 
   .info-value {
     color: var(--ny-color-text);
     word-break: break-all;
+  }
+
+  @media (max-width: 768px) {
+    .page-title {
+      font-size: var(--ny-font-size-10);
+    }
   }
 
   @media (max-width: 640px) {
@@ -262,7 +270,7 @@ const mySiteLogo = mySite ? mySite.avatar : null;
 
     .info-row {
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ny-space-0-5);
     }
 
     .info-label {

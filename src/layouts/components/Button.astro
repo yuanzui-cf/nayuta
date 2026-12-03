@@ -39,16 +39,16 @@ const computedRel =
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    height: 28px;
-    padding: 0 10px;
+    gap: var(--ny-space-1-5);
+    min-height: var(--ny-control-min-height);
+    padding: 0 var(--ny-space-2-5);
     background-color: var(--ny-color-surface-container);
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-border);
     border-radius: var(--ny-radius-sm);
     color: var(--ny-color-text);
     font-family: var(--ny-font-ui);
-    font-size: var(--ny-font-size-ui-meta);
-    font-weight: 600;
+    font-size: var(--ny-font-size-2);
+    font-weight: var(--ny-font-weight-semibold);
     text-decoration: none;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -59,7 +59,7 @@ const computedRel =
     background-color: var(--ny-color-primary);
     border-color: var(--ny-color-outline);
     color: var(--ny-color-primary-text);
-    box-shadow: 0 0 8px rgba(0, 153, 204, 0.4);
+    box-shadow: var(--ny-control-hover-shadow);
   }
 
   .btn:active {
@@ -68,7 +68,7 @@ const computedRel =
   }
 
   .btn-icon-only {
-    width: 28px;
+    width: var(--ny-control-min-height);
     padding: 0;
   }
 
@@ -83,7 +83,7 @@ const computedRel =
   }
 
   .btn :global(i) {
-    font-size: var(--ny-font-size-icon);
+    font-size: var(--ny-font-size-5);
     line-height: 1;
     display: inline-flex;
     align-items: center;

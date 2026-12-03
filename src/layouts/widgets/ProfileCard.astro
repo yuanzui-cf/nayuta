@@ -53,38 +53,38 @@ const links = config.links ?? [];
   }
 
   .avatar-link:focus-visible {
-    outline: 2px solid var(--ny-color-outline);
+    outline: var(--ny-focus-width) solid var(--ny-color-outline);
     outline-offset: var(--ny-space-1);
   }
 
   .profile-card {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--ny-space-4);
   }
 
   .profile-info {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--ny-space-1-5);
   }
 
   .profile-name {
-    font-size: var(--ny-font-size-ui-title);
-    font-weight: 700;
+    font-size: var(--ny-font-size-8);
+    font-weight: var(--ny-font-weight-bold);
     color: var(--ny-color-text);
   }
 
   .profile-title {
-    font-size: var(--ny-font-size-ui-meta);
-    line-height: 1.4;
+    font-size: var(--ny-font-size-3);
+    line-height: var(--ny-line-height-heading);
     color: var(--ny-color-text-muted);
   }
 
   .social-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 4px;
+    gap: var(--ny-space-2);
+    margin-top: var(--ny-space-1);
   }
 </style>

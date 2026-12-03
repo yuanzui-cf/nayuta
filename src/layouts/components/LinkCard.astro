@@ -98,13 +98,10 @@ const fallbackStyle = [
 
 <style>
   :global(.link-card) {
-    background-color: var(--ny-color-surface);
-    border: 1px solid var(--ny-color-border);
-    border-radius: var(--ny-radius-md);
-    padding: 16px;
+    padding: var(--ny-space-4);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--ny-space-3);
     text-decoration: none !important;
     color: inherit;
     position: relative;
@@ -116,15 +113,13 @@ const fallbackStyle = [
     transform: translateY(-3px);
     border-color: var(--ny-color-outline);
     background-color: var(--ny-color-surface-elevated);
-    box-shadow:
-      0 8px 24px var(--ny-color-shadow),
-      0 0 0 1px color-mix(in srgb, var(--ny-color-outline) 15%, transparent);
+    box-shadow: var(--ny-card-hover-shadow);
   }
 
   .link-header {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--ny-space-3);
   }
 
   .avatar-wrapper {
@@ -136,7 +131,7 @@ const fallbackStyle = [
     height: 44px;
     border-radius: var(--ny-radius-sm);
     object-fit: cover;
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-border);
     background-color: var(--ny-color-surface-container);
     transition:
       transform 0.2s ease,
@@ -153,8 +148,8 @@ const fallbackStyle = [
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: var(--ny-font-size-prose);
-    font-weight: 700;
+    font-size: var(--ny-font-size-6);
+    font-weight: var(--ny-font-weight-bold);
     font-family: var(--ny-font-ui);
     user-select: none;
     background-color: color-mix(
@@ -168,7 +163,7 @@ const fallbackStyle = [
   .link-info {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--ny-space-0-5);
     min-width: 0;
     flex: 1;
   }
@@ -177,13 +172,13 @@ const fallbackStyle = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: var(--ny-space-1-5);
   }
 
   .link-name {
-    font-size: var(--ny-font-size-prose);
+    font-size: var(--ny-font-size-6);
     line-height: var(--ny-line-height-heading);
-    font-weight: 700;
+    font-weight: var(--ny-font-weight-bold);
     color: var(--ny-color-text);
     white-space: nowrap;
     overflow: hidden;
@@ -210,7 +205,7 @@ const fallbackStyle = [
   }
 
   .link-site {
-    font-size: var(--ny-font-size-meta);
+    font-size: var(--ny-font-size-4);
     line-height: var(--ny-line-height-compact);
     color: var(--ny-color-text-subtle);
     font-family: var(--ny-font-code);
@@ -220,7 +215,7 @@ const fallbackStyle = [
   }
 
   .link-desc {
-    font-size: var(--ny-font-size-prose-small);
+    font-size: var(--ny-font-size-5);
     color: var(--ny-color-text-muted);
     line-height: var(--ny-line-height-compact);
     margin: 0;
@@ -235,19 +230,19 @@ const fallbackStyle = [
   .link-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--ny-space-1-5);
     margin-top: auto;
-    padding-top: 4px;
+    padding-top: var(--ny-space-1);
   }
 
   .link-tag {
-    font-size: var(--ny-font-size-meta);
+    font-size: var(--ny-font-size-4);
     line-height: var(--ny-line-height-compact);
     font-family: var(--ny-font-code);
     color: var(--ny-color-text-subtle);
     background-color: var(--ny-color-surface-container);
-    border: 1px solid var(--ny-color-border);
-    padding: 1px 6px;
+    border: var(--ny-border);
+    padding: 1px var(--ny-space-1-5);
     border-radius: var(--ny-radius-xs);
   }
 </style>

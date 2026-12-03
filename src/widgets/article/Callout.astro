@@ -27,21 +27,22 @@ const displayTitle = title || defaultTitles[type] || type.toUpperCase();
   .callout {
     padding: var(--ny-space-3) var(--ny-space-4);
     border-radius: 0 var(--ny-radius-md) var(--ny-radius-md) 0;
-    margin: 20px 0;
-    border-left: 4px solid var(--ny-color-border);
+    margin: var(--ny-space-5) 0;
+    border-left: var(--ny-border-strong-width) var(--ny-border-style)
+      var(--ny-color-border);
     font-family: var(--ny-font-prose);
-    font-size: var(--ny-font-size-prose);
+    font-size: var(--ny-font-size-6);
     line-height: var(--ny-line-height-prose);
   }
 
   .callout-title {
-    font-weight: 700;
-    margin-bottom: 8px;
+    font-weight: var(--ny-font-weight-bold);
+    margin-bottom: var(--ny-space-2);
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--ny-space-1-5);
     text-transform: uppercase;
-    font-size: var(--ny-font-size-prose-small);
+    font-size: var(--ny-font-size-5);
     line-height: var(--ny-line-height-compact);
   }
 
@@ -54,17 +55,17 @@ const displayTitle = title || defaultTitles[type] || type.toUpperCase();
   }
 
   .callout :global(p) {
-    margin-bottom: 10px;
+    margin-bottom: var(--ny-space-2-5);
   }
 
   .callout :global(ul),
   .callout :global(ol) {
-    margin-bottom: 10px;
-    padding-left: 20px;
+    margin-bottom: var(--ny-space-2-5);
+    padding-left: var(--ny-space-5);
   }
 
   .callout :global(li) {
-    margin-bottom: 4px;
+    margin-bottom: var(--ny-space-1);
   }
 
   .callout-note {

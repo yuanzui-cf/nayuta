@@ -21,7 +21,7 @@ if (!isHome && title && title !== config.title) {
   }
 }
 
-const rawThemeName = config.theme || 'nayuta-aqua';
+const rawThemeName = config.theme || 'nayuta';
 const themeBaseName = rawThemeName.replace(/\.css$/, '');
 const themeFileName = `${themeBaseName}.css`;
 
@@ -44,7 +44,9 @@ if (!loadTheme) {
   );
 }
 
-const themeCss = (await loadTheme()) as string;
+// Global CSS already includes Nayuta in the defaults layer.
+const themeCss =
+  themeBaseName === 'nayuta' ? null : ((await loadTheme()) as string);
 ---
 
 <meta charset="UTF-8" />
@@ -70,4 +72,4 @@ const themeCss = (await loadTheme()) as string;
   referrerpolicy="no-referrer"
 />
 
-<style is:global set:html={themeCss}></style>
+{themeCss && <style is:global set:html={themeCss} />}

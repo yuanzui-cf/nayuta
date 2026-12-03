@@ -13,20 +13,28 @@ const { class: className = '' } = Astro.props;
 <style>
   .prose {
     display: block;
+    max-inline-size: var(--ny-prose-max-width);
+    margin-inline: auto;
     font-family: var(--ny-font-prose);
     color: var(--ny-color-text);
-    font-size: var(--ny-font-size-prose);
+    font-size: var(--ny-font-size-6);
     line-height: var(--ny-line-height-prose);
     overflow-wrap: break-word;
     word-wrap: break-word;
   }
 
   .prose :global(h1) {
-    font-size: var(--ny-font-size-title);
-    font-weight: 700;
+    font-size: var(--ny-font-size-11);
+    font-weight: var(--ny-font-weight-bold);
     color: var(--ny-color-text);
-    margin-bottom: 24px;
+    margin-bottom: var(--ny-space-6);
     line-height: var(--ny-line-height-title);
+  }
+
+  @media (max-width: 768px) {
+    .prose :global(h1) {
+      font-size: var(--ny-font-size-10);
+    }
   }
 
   .prose :global(:is(h2, h3, h4, h5, h6)) {
@@ -34,7 +42,7 @@ const { class: className = '' } = Astro.props;
   }
 
   .prose :global(p) {
-    margin-bottom: 1.125em;
+    margin-bottom: var(--ny-prose-paragraph-gap);
   }
 
   .prose :global(a) {
@@ -49,53 +57,54 @@ const { class: className = '' } = Astro.props;
   }
 
   .prose :global(h2) {
-    font-size: var(--ny-font-size-heading);
-    font-weight: 700;
+    font-size: var(--ny-font-size-9);
+    font-weight: var(--ny-font-weight-bold);
     color: var(--ny-color-text);
-    margin-top: 32px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--ny-color-border);
-    padding-bottom: 6px;
+    margin-top: var(--ny-space-8);
+    margin-bottom: var(--ny-space-3);
+    border-bottom: var(--ny-border);
+    padding-bottom: var(--ny-space-1-5);
   }
 
   .prose :global(h3) {
-    font-size: var(--ny-font-size-subheading);
-    font-weight: 600;
+    font-size: var(--ny-font-size-7);
+    font-weight: var(--ny-font-weight-semibold);
     color: var(--ny-color-text);
-    margin-top: 24px;
-    margin-bottom: 8px;
+    margin-top: var(--ny-space-6);
+    margin-bottom: var(--ny-space-2);
   }
 
   .prose :global(h4) {
-    font-size: var(--ny-font-size-prose);
-    font-weight: 600;
+    font-size: var(--ny-font-size-6);
+    font-weight: var(--ny-font-weight-semibold);
     color: var(--ny-color-text);
-    margin-top: 18px;
-    margin-bottom: 6px;
+    margin-top: var(--ny-space-4-5);
+    margin-bottom: var(--ny-space-1-5);
   }
 
   .prose :global(h5) {
-    font-size: var(--ny-font-size-prose);
-    font-weight: 600;
+    font-size: var(--ny-font-size-6);
+    font-weight: var(--ny-font-weight-semibold);
     color: var(--ny-color-text-muted);
-    margin-top: 16px;
-    margin-bottom: 6px;
+    margin-top: var(--ny-space-4);
+    margin-bottom: var(--ny-space-1-5);
   }
 
   .prose :global(h6) {
-    font-size: var(--ny-font-size-prose);
-    font-weight: 600;
+    font-size: var(--ny-font-size-6);
+    font-weight: var(--ny-font-weight-semibold);
     color: var(--ny-color-text-subtle);
-    margin-top: 16px;
-    margin-bottom: 6px;
+    margin-top: var(--ny-space-4);
+    margin-bottom: var(--ny-space-1-5);
     text-transform: uppercase;
   }
 
   .prose :global(blockquote) {
-    border-left: 3px solid var(--ny-color-primary);
+    border-left: var(--ny-border-accent-width) var(--ny-border-style)
+      var(--ny-color-primary);
     border-radius: 0 var(--ny-radius-sm) var(--ny-radius-sm) 0;
     padding: var(--ny-space-3) var(--ny-space-4);
-    margin: 20px 0;
+    margin: var(--ny-space-5) 0;
     color: var(--ny-color-text-muted);
     font-style: italic;
     background-color: color-mix(
@@ -114,12 +123,12 @@ const { class: className = '' } = Astro.props;
   }
 
   .prose :global(blockquote > p) {
-    margin-bottom: 12px;
+    margin-bottom: var(--ny-space-3);
   }
 
   .prose :global(blockquote blockquote) {
-    margin: 12px 0;
-    padding: 10px 14px;
+    margin: var(--ny-space-3) 0;
+    padding: var(--ny-space-2-5) var(--ny-space-3-5);
     border-left-width: 2px;
     border-left-color: var(--ny-color-outline);
     background-color: color-mix(
@@ -131,8 +140,8 @@ const { class: className = '' } = Astro.props;
 
   .prose :global(blockquote cite) {
     display: block;
-    margin-top: 8px;
-    font-size: var(--ny-font-size-prose-small);
+    margin-top: var(--ny-space-2);
+    font-size: var(--ny-font-size-5);
     font-style: normal;
     color: var(--ny-color-text-subtle);
   }
@@ -146,7 +155,7 @@ const { class: className = '' } = Astro.props;
   .prose :global(ul),
   .prose :global(ol) {
     margin-bottom: var(--ny-space-4);
-    padding-left: 20px;
+    padding-left: var(--ny-space-5);
   }
 
   .prose :global(ul) {
@@ -158,7 +167,7 @@ const { class: className = '' } = Astro.props;
   }
 
   .prose :global(li) {
-    margin-bottom: 6px;
+    margin-bottom: var(--ny-space-1-5);
   }
 
   .prose :global(li::marker) {
@@ -168,10 +177,10 @@ const { class: className = '' } = Astro.props;
   .prose :global(li.task-list-item) {
     list-style-type: none;
     padding-left: 0;
-    margin-left: -20px;
+    margin-left: calc(-1 * var(--ny-space-5));
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ny-space-2);
   }
 
   .prose :global(input[type='checkbox']) {
@@ -179,7 +188,8 @@ const { class: className = '' } = Astro.props;
     appearance: none;
     width: 14px;
     height: 14px;
-    border: 1px solid var(--ny-color-text-subtle);
+    border: var(--ny-border-width) var(--ny-border-style)
+      var(--ny-color-text-subtle);
     border-radius: var(--ny-radius-xs);
     background-color: var(--ny-color-surface-container);
     outline: none;
@@ -231,22 +241,22 @@ const { class: className = '' } = Astro.props;
 
   .prose :global(hr) {
     border: none;
-    border-top: 1px solid var(--ny-color-border);
-    margin: 32px 0;
+    border-top: var(--ny-border);
+    margin: var(--ny-space-8) 0;
   }
 
   .prose :global(figure) {
     margin: var(--ny-space-5) 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--ny-space-2);
   }
 
   .prose :global(img:not(nayuta-image img)) {
     max-width: 100%;
     height: auto;
     border-radius: var(--ny-radius-md);
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-border);
     background-color: var(--ny-color-surface-container);
   }
 
@@ -255,7 +265,7 @@ const { class: className = '' } = Astro.props;
   }
 
   .prose :global(figcaption) {
-    font-size: var(--ny-font-size-prose-small);
+    font-size: var(--ny-font-size-5);
     line-height: var(--ny-line-height-compact);
     color: var(--ny-color-text-subtle);
     text-align: center;
@@ -269,15 +279,15 @@ const { class: className = '' } = Astro.props;
     width: 100%;
     border-collapse: collapse;
     margin: 0;
-    font-size: var(--ny-font-size-prose-small);
+    font-size: var(--ny-font-size-5);
     line-height: var(--ny-line-height-compact);
   }
 
   .prose :global(th),
   .prose :global(td) {
-    border-bottom: 1px solid var(--ny-color-border);
-    border-right: 1px solid var(--ny-color-border);
-    padding: 8px 12px;
+    border-bottom: var(--ny-border);
+    border-right: var(--ny-border);
+    padding: var(--ny-space-2) var(--ny-space-3);
     text-align: left;
   }
 
@@ -293,20 +303,20 @@ const { class: className = '' } = Astro.props;
   .prose :global(th) {
     background-color: var(--ny-color-surface-elevated);
     border-top: none;
-    font-weight: 600;
+    font-weight: var(--ny-font-weight-semibold);
   }
 
   .prose :global(kbd) {
     font-family: var(--ny-font-code);
     background-color: var(--ny-color-surface-elevated);
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-border);
     border-radius: var(--ny-radius-xs);
     box-shadow:
       0 1px 0 rgba(0, 0, 0, 0.2),
       inset 0 0 0 1px rgba(255, 255, 255, 0.05);
     color: var(--ny-color-text);
     display: inline-block;
-    font-size: var(--ny-font-size-prose-small);
+    font-size: var(--ny-font-size-5);
     line-height: var(--ny-line-height-heading);
     margin: 0 0.1em;
     padding: 0.15em 0.6em;
@@ -318,7 +328,7 @@ const { class: className = '' } = Astro.props;
   }
 
   .prose :global(dt) {
-    font-weight: 700;
+    font-weight: var(--ny-font-weight-bold);
     margin-top: var(--ny-space-3);
     color: var(--ny-color-outline);
   }
@@ -331,7 +341,7 @@ const { class: className = '' } = Astro.props;
 
   .prose :global(pre) {
     background-color: var(--ny-color-surface-container);
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-border);
     border-radius: var(--ny-radius-md);
     padding: var(--ny-space-3);
     overflow-x: auto;
@@ -339,7 +349,7 @@ const { class: className = '' } = Astro.props;
     width: 100%;
     margin: var(--ny-space-4) 0;
     font-family: var(--ny-font-code);
-    font-size: var(--ny-font-size-prose-small);
+    font-size: var(--ny-font-size-5);
     line-height: var(--ny-line-height-compact);
     -webkit-overflow-scrolling: touch;
   }
@@ -347,7 +357,7 @@ const { class: className = '' } = Astro.props;
   .prose :global(code) {
     font-family: var(--ny-font-code);
     background-color: var(--ny-color-surface-container);
-    padding: 2px 4px;
+    padding: var(--ny-space-0-5) var(--ny-space-1);
     border-radius: var(--ny-radius-xs);
     color: var(--ny-color-outline);
   }
@@ -360,18 +370,18 @@ const { class: className = '' } = Astro.props;
   }
 
   .prose :global(.post-subtitle) {
-    font-weight: 700;
-    margin-top: 24px;
-    margin-bottom: 12px;
+    font-weight: var(--ny-font-weight-bold);
+    margin-top: var(--ny-space-6);
+    margin-bottom: var(--ny-space-3);
   }
 
   .prose :global(.post-heading-huge) {
-    font-size: var(--ny-font-size-display);
-    font-weight: 900;
+    font-size: var(--ny-font-size-12);
+    font-weight: var(--ny-font-weight-black);
     line-height: 1.1;
     text-transform: uppercase;
-    margin-top: 32px;
-    margin-bottom: 24px;
+    margin-top: var(--ny-space-8);
+    margin-bottom: var(--ny-space-6);
     letter-spacing: -0.03em;
     word-wrap: break-word;
     color: var(--ny-color-text);

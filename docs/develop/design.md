@@ -7,24 +7,29 @@ Use restrained borders, muted metadata, and clear spacing to keep articles and
 personal content prominent. Color accents identify links and interaction states.
 
 The current visual reference is
-[global.css](../../src/assets/styles/global.css), the
-[theme palettes](../../src/assets/styles/themes/),
+[tokens.css](../../src/assets/styles/tokens.css), the
+[theme stylesheets](../../src/assets/styles/themes/),
 [frame.astro](../../src/layouts/frame.astro), and
 [Prose.astro](../../src/layouts/components/Prose.astro).
 
+## Themes
+
+Select a bundled theme through `theme` in `src/config.ts`. Omit `theme` to use
+`nayuta`.
+
+| Theme           | Appearance                                                                           |
+| --------------- | ------------------------------------------------------------------------------------ |
+| `nayuta`        | Charcoal, blue accents, monospace text, and compact controls.                        |
+| `nayuta-aqua`   | Deep blue, cyan accents, tight spacing, and small radii.                             |
+| `midnight-blue` | Near-black navy, serif prose, and a `66ch` reading column with more paragraph space. |
+| `oled-dark`     | Pure black, grayscale accents, near-square corners, and borderless cards.            |
+| `sakura-pink`   | Dark plum, pink accents, sans-serif text, larger gaps, and rounded cards.            |
+
+A custom file in `src/assets/styles/themes/` can override any shared token in
+`:root` or inside a media query. `tokens.css` and `themes/nayuta.css` provide
+the fallback for omitted properties. See the [custom theme example](../../README.md#themes).
+
 ## Color and Surfaces
-
-The five bundled palettes are selected through `theme` in `src/config.ts`:
-
-| Palette         | Appearance                                                                   |
-| --------------- | ---------------------------------------------------------------------------- |
-| `nayuta`        | Charcoal surfaces, pale text, and blue accents; the checked-in site default. |
-| `nayuta-aqua`   | Deep blue surfaces with cyan accents.                                        |
-| `midnight-blue` | Near-black navy surfaces with blue accents.                                  |
-| `sakura-pink`   | Dark plum surfaces with pink accents.                                        |
-| `oled-dark`     | Black and grayscale surfaces, text, and accents.                             |
-
-Each palette defines the same color variables; typography and layout come from `global.css`.
 
 | Token                                                   | Visual role                                 |
 | ------------------------------------------------------- | ------------------------------------------- |
@@ -45,53 +50,62 @@ Each palette defines the same color variables; typography and layout come from `
 
 The drawer mask and sticky header use `--ny-color-mask` and
 `--ny-color-header-bg`, mixed from the page background at 80% and 85% opacity.
-Retain sufficient contrast for reading, controls, and focus across all palettes.
+Retain sufficient contrast for reading, controls, and focus across all themes.
 Use labels, shape, or position alongside color to communicate state.
 
 ## Typography
 
-`--ny-font-ui` uses JetBrains Mono, Fira Code, `ui-monospace`, and `monospace` in
-that order. `--ny-font-prose` and `--ny-font-code` currently share this stack.
-The fonts are loaded from Google Fonts, with system monospace fallbacks.
+`--ny-font-ui`, `--ny-font-prose`, and `--ny-font-code` each default to
+`--ny-font-mono`, the JetBrains Mono and Fira Code stack with system fallbacks.
+Set the individual font tokens to customize each role. The numeric font-size
+suffix is its position in the shared scale. Themes can change the values, and
+the defaults use `rem` to respect the browser's root font size.
 
-| Role                              | Size token                   | Current size                              | Line height        |
-| --------------------------------- | ---------------------------- | ----------------------------------------- | ------------------ |
-| Body prose and post summaries     | `--ny-font-size-prose`       | `1rem`                                    | `1.75`             |
-| Page titles and prose `h1`        | `--ny-font-size-title`       | `1.75rem`; `1.5rem` at widths up to 768px | `1.2`              |
-| Prose `h2` and post-list titles   | `--ny-font-size-heading`     | `1.375rem`                                | `1.4`              |
-| Prose `h3`                        | `--ny-font-size-subheading`  | `1.125rem`                                | `1.4`              |
-| Prose `h4`–`h6`                   | `--ny-font-size-prose`       | `1rem`                                    | `1.4`              |
-| Tables, code blocks, and captions | `--ny-font-size-prose-small` | `0.875rem`                                | `1.6`              |
-| Reading metadata and pagination   | `--ny-font-size-meta`        | `0.8125rem`                               | Component-specific |
-| Default interface text            | `--ny-font-size-ui`          | `0.8125rem`                               | `1.5`              |
-| Small interface labels            | `--ny-font-size-ui-small`    | `0.75rem`                                 | Component-specific |
-| Sidebar metadata and breadcrumbs  | `--ny-font-size-ui-meta`     | `0.6875rem`                               | Component-specific |
-| Footer and micro labels           | `--ny-font-size-ui-micro`    | `0.625rem`                                | Component-specific |
-| Profile name                      | `--ny-font-size-ui-title`    | `1.25rem`                                 | Inherited          |
+| Token               | Default     | Typical use                          | Previous `--ny-font-size-` suffix |
+| ------------------- | ----------- | ------------------------------------ | --------------------------------- |
+| `--ny-font-size-1`  | `0.625rem`  | Footer, compact badges               | `ui-micro`                        |
+| `--ny-font-size-2`  | `0.6875rem` | Breadcrumbs, controls                | `ui-meta`                         |
+| `--ny-font-size-3`  | `0.75rem`   | Sidebar labels                       | `ui-small`                        |
+| `--ny-font-size-4`  | `0.8125rem` | Interface text, reading metadata     | `ui`, `meta`                      |
+| `--ny-font-size-5`  | `0.875rem`  | Code blocks, captions, control icons | `prose-small`, `icon`             |
+| `--ny-font-size-6`  | `1rem`      | Prose and summaries                  | `prose`                           |
+| `--ny-font-size-7`  | `1.125rem`  | Prose `h3`                           | `subheading`                      |
+| `--ny-font-size-8`  | `1.25rem`   | Profile name                         | `ui-title`                        |
+| `--ny-font-size-9`  | `1.375rem`  | Prose `h2`, post-list titles         | `heading`                         |
+| `--ny-font-size-10` | `1.5rem`    | Page titles up to 768px              | `title` at mobile widths          |
+| `--ny-font-size-11` | `1.75rem`   | Page titles above 768px              | `title` at larger widths          |
+| `--ny-font-size-12` | `2.5rem`    | Large display heading                | `display`                         |
+
+Use `--ny-badge-font-size` and `--ny-tag-font-size` to tune badges and tags
+independently of the shared size scale.
 
 The corresponding line-height tokens are `--ny-line-height-prose`,
 `--ny-line-height-title`, `--ny-line-height-heading`, `--ny-line-height-compact`,
 and `--ny-line-height-ui`. Interface letter spacing is `-0.01em`.
-The special `.post-heading-huge` treatment uses `--ny-font-size-display`
+The special `.post-heading-huge` treatment uses `--ny-font-size-12`
 (`2.5rem`), uppercase text, and a tight `1.1` line height.
 
-Keep the compact UI scale separate from the reading scale. Prose paragraphs have
-a `1.125em` bottom margin. Level-two headings use 32px above, 12px below, and a
-thin bottom divider; level-three headings use 24px above and 8px below. Levels
-five and six are progressively muted, with uppercase treatment at level six.
-Inline links, emphasis, and code retain the surrounding text size.
+Adjust weight with `--ny-font-weight-normal`, `--ny-font-weight-medium`,
+`--ny-font-weight-semibold`, `--ny-font-weight-bold`, and `--ny-font-weight-black`.
+`--ny-prose-paragraph-gap` controls the default `1.125em` paragraph margin.
+Level-two headings use 32px above, 12px below, and a thin bottom divider. Level-three
+headings use 24px above and 8px below. Inline links, emphasis, and code retain
+the surrounding text size.
 
 ## Spacing and Shape
 
-The shared spacing scale is `--ny-space-1` through `--ny-space-6`: 4, 8, 12, 16,
-20, and 24px. Radius tokens run from `--ny-radius-xs` through `--ny-radius-xl`:
-2, 4, 8, 12, and 16px. Cards and reading images generally use the medium radius;
-compact controls use small or extra-small radii.
+`--ny-space-unit` defaults to `4px`. `--ny-space-1` through `--ny-space-10`
+multiply it by their suffix, and tokens such as `--ny-space-1-5` provide
+in-between sizes. Themes can adjust the whole scale or set a specific value.
+Radius tokens run from `--ny-radius-xs` through `--ny-radius-xl` with defaults
+of 2, 4, 8, 12, and 16px. Cards and reading images generally use `--ny-radius-md`.
 
-Favor thin borders and whitespace over large shadows. Sidebar sections use a
-compact header and bottom divider. Buttons have a 28px base height, a subtle
-surface fill, and a primary fill on hover. The current styles use local shadow
-and transition values; there is no shared shadow, timing, or z-index token scale.
+`--ny-border-width`, `--ny-border-style`, and `--ny-color-border` define
+standard dividers and edges. The wider `--ny-border-accent-width` and
+`--ny-border-strong-width` apply to quotes and callouts. Cards use
+`--ny-card-border-width` and `--ny-card-shadow`. `--ny-card-hover-shadow`
+controls hover elevation, and `--ny-focus-width` controls explicit focus rings.
+Buttons and inputs share `--ny-control-min-height`, which defaults to `28px`.
 
 ## Responsive Composition
 
@@ -102,9 +116,11 @@ block padding is `clamp(28px, 6vh, 56px)`, and column gaps are
 `clamp(24px, 4vw, 48px)`.
 
 `--ny-layout-page-max-width` is 1920px; the frame adds gaps and outer padding to
-its container limit. The main region is capped at 1670px, or 1470px when the right
-column is visible. Although `--ny-layout-main-width` is declared as
-`minmax(0, 680px)`, the current frame does not use it.
+its container limit. `--ny-layout-main-max-width` defaults to `1670px`.
+`--ny-layout-main-with-right-max-width` defaults to `1470px` when both columns
+are visible. `--ny-prose-max-width` can provide a narrower measure inside the
+main region. `--ny-layout-mobile-padding-inline` and
+`--ny-layout-mobile-padding-block` control mobile page margins.
 
 | Viewport width | Composition with drawer enhancement enabled                                                                                                                                           |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -117,7 +133,8 @@ only when the page has right-side content. Without JavaScript, sidebar content
 remains in the page flow. The frame uses literal 1120px and 768px media queries;
 the friends template also has a local 640px adjustment.
 
-Drawers are at most 300px wide and leave at least 32px of viewport space. A
+Drawers use `--ny-layout-drawer-width` (300px by default) and leave at least
+32px of viewport space. A
 translucent, blurred backdrop separates them from the page. The floating context
 control respects bottom and right safe-area insets.
 

@@ -1,5 +1,4 @@
 :root {
-  --ny-color-danger: #f87171;
   --ny-color-bg: #000000;
   --ny-color-surface: #0a0a0a;
   --ny-color-surface-container: #141414;
@@ -10,8 +9,16 @@
   --ny-color-primary: #333333;
   --ny-color-primary-hover: #444444;
   --ny-color-primary-active: #222222;
-  --ny-color-primary-text: #ffffff;
   --ny-color-border: #262626;
   --ny-color-outline: #777777;
   --ny-color-shadow: rgba(0, 0, 0, 0.8);
+
+  --ny-radius-xs: 0px;
+  --ny-radius-sm: 1px;
+  --ny-radius-md: 2px;
+  --ny-radius-lg: 2px;
+  --ny-radius-xl: 2px;
+  --ny-card-border-width: 0px;
+  --ny-card-hover-shadow: none;
+  --ny-control-hover-shadow: none;
 }

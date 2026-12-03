@@ -1,5 +1,4 @@
 :root {
-  --ny-color-danger: #f87171;
   --ny-color-bg: #020710;
   --ny-color-surface: #050d18;
   --ny-color-surface-container: #081525;
@@ -8,10 +7,19 @@
   --ny-color-text-muted: #95adca;
   --ny-color-text-subtle: #6282a3;
   --ny-color-primary: #0066cc;
-  --ny-color-primary-hover: #1a85ff;
+  --ny-color-primary-hover: #176fc9;
   --ny-color-primary-active: #004fad;
-  --ny-color-primary-text: #ffffff;
   --ny-color-border: #10233c;
   --ny-color-outline: #3399ff;
-  --ny-color-shadow: rgba(0, 0, 0, 0.5);
+
+  --ny-font-ui: system-ui, sans-serif;
+  --ny-font-prose: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  --ny-font-size-6: 1.0625rem;
+  --ny-font-size-10: 1.625rem;
+  --ny-font-size-11: 2rem;
+  --ny-letter-spacing-ui: normal;
+  --ny-line-height-prose: 1.85;
+  --ny-prose-paragraph-gap: 1.4em;
+  --ny-prose-max-width: 66ch;
+  --ny-space-unit: 4.5px;
 }

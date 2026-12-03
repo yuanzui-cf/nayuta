@@ -37,27 +37,25 @@ const recentPosts = [...posts]
   .post-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--ny-space-3);
   }
 
   .post-item {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--ny-space-1);
     text-decoration: none;
   }
 
   .post-title {
-    --ny-badge-font-size: var(--ny-font-size-ui-micro);
-
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: var(--ny-space-1);
     color: var(--ny-color-text);
-    font-size: var(--ny-font-size-ui);
-    font-weight: 500;
-    line-height: 1.4;
+    font-size: var(--ny-font-size-4);
+    font-weight: var(--ny-font-weight-medium);
+    line-height: var(--ny-line-height-heading);
     transition: color 0.15s ease;
   }
 
@@ -68,8 +66,8 @@ const recentPosts = [...posts]
 
   .post-meta {
     display: flex;
-    gap: 12px;
-    font-size: var(--ny-font-size-ui-meta);
+    gap: var(--ny-space-3);
+    font-size: var(--ny-font-size-2);
     color: var(--ny-color-text-subtle);
   }
 </style>

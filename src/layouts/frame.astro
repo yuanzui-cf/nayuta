@@ -175,7 +175,7 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
           <button class="drawer-close" id="close-widgets-btn">
             [Close]
           </button>
-          <div style="margin-top: 20px;">
+          <div style="margin-top: var(--ny-space-5);">
             {Left && <Left {...sidebarProps} />}
           </div>
         </div>
@@ -197,7 +197,7 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
           <button class="drawer-close" id="close-context-btn">
             [Close]
           </button>
-          <div style="margin-top: 20px;">
+          <div style="margin-top: var(--ny-space-5);">
             <RightSidebar drawer>
               {isPost && <TableOfContents headings={headings} />}
               {showExtraRight && Right && <Right {...sidebarProps} />}
@@ -384,7 +384,7 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
   :global(.left-region) {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: var(--ny-space-7);
     position: sticky;
     top: var(--ny-layout-outer-padding-block);
     height: calc(100vh - 2 * var(--ny-layout-outer-padding-block));
@@ -395,11 +395,11 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
   :global(.left-footer) {
     margin-top: auto;
     flex-shrink: 0;
-    font-size: var(--ny-font-size-ui-micro);
+    font-size: var(--ny-font-size-1);
     color: var(--ny-color-text-subtle);
-    line-height: 1.6;
-    border-top: 1px solid var(--ny-color-border);
-    padding-top: 16px;
+    line-height: var(--ny-line-height-compact);
+    border-top: var(--ny-border);
+    padding-top: var(--ny-space-4);
   }
 
   :global(.left-footer a),
@@ -415,18 +415,18 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
   }
 
   .main-region {
-    max-width: 1670px;
+    max-width: var(--ny-layout-main-max-width);
     width: 100%;
   }
 
   .layout-container.with-right-sidebar .main-region {
-    max-width: 1470px;
+    max-width: var(--ny-layout-main-with-right-max-width);
   }
 
   .breadcrumbs {
-    font-size: var(--ny-font-size-ui-meta);
+    font-size: var(--ny-font-size-2);
     color: var(--ny-color-text-subtle);
-    margin-bottom: 24px;
+    margin-bottom: var(--ny-space-6);
   }
 
   .breadcrumbs a {
@@ -441,7 +441,7 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
   :global(.right-region) {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--ny-space-5);
     height: fit-content;
     position: sticky;
     top: var(--ny-layout-outer-padding-block);
@@ -456,10 +456,10 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
     position: fixed;
     top: 0;
     bottom: 0;
-    width: min(300px, calc(100vw - 32px));
+    width: min(var(--ny-layout-drawer-width), calc(100vw - 32px));
     background-color: var(--ny-color-surface);
-    border-right: 1px solid var(--ny-color-border);
-    padding: 24px;
+    border-right: var(--ny-border);
+    padding: var(--ny-space-6);
     z-index: 2000;
     transform: translateX(-100%);
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -470,7 +470,7 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
     left: auto;
     right: 0;
     border-right: none;
-    border-left: 1px solid var(--ny-color-border);
+    border-left: var(--ny-border);
     transform: translateX(100%);
   }
 
@@ -504,13 +504,13 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
 
   .drawer-close {
     position: absolute;
-    top: 16px;
-    right: 16px;
+    top: var(--ny-space-4);
+    right: var(--ny-space-4);
     background: none;
     border: none;
     color: var(--ny-color-text-muted);
     font-family: var(--ny-font-ui);
-    font-size: var(--ny-font-size-icon);
+    font-size: var(--ny-font-size-5);
     cursor: pointer;
   }
 
@@ -525,23 +525,23 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
   .drawer > div {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: var(--ny-space-7);
   }
 
   .mobile-floating-btn {
     display: none;
     position: fixed;
-    right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px));
-    bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 20px));
+    right: calc(env(safe-area-inset-right, 0px) + var(--ny-space-4));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--ny-space-5));
     height: 30px;
-    padding: 0 8px;
+    padding: 0 var(--ny-space-2);
     background-color: var(--ny-color-surface-container);
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-border);
     border-radius: var(--ny-radius-sm);
     color: var(--ny-color-text-muted);
     font-family: var(--ny-font-ui);
-    font-size: var(--ny-font-size-ui-meta);
-    font-weight: 600;
+    font-size: var(--ny-font-size-2);
+    font-weight: var(--ny-font-weight-semibold);
     letter-spacing: var(--ny-letter-spacing-ui);
     box-shadow: 0 2px 8px var(--ny-color-shadow);
     z-index: 1200;
@@ -585,7 +585,7 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
     }
 
     .layout-container.with-right-sidebar .main-region {
-      max-width: 1670px;
+      max-width: var(--ny-layout-main-max-width);
     }
 
     :global(.right-region) {
@@ -598,9 +598,9 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
     }
 
     :global(.left-region) {
-      top: calc(48px + 20px);
-      height: calc(100vh - 48px - 40px);
-      max-height: calc(100vh - 48px - 40px);
+      top: calc(48px + var(--ny-space-5));
+      height: calc(100vh - 48px - 2 * var(--ny-space-5));
+      max-height: calc(100vh - 48px - 2 * var(--ny-space-5));
     }
 
     .mobile-sticky-header {
@@ -618,14 +618,14 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border-bottom: none;
-      padding: 0 20px;
+      padding: 0 var(--ny-layout-mobile-padding-inline);
       z-index: 1000;
     }
 
     .header-content {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ny-space-2-5);
       min-width: 0;
       width: 100%;
     }
@@ -634,7 +634,7 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
       background: none;
       border: none;
       color: var(--ny-color-text-subtle);
-      padding: 6px 6px 6px 0;
+      padding: var(--ny-space-1-5) var(--ny-space-1-5) var(--ny-space-1-5) 0;
       cursor: pointer;
       display: none;
       align-items: center;
@@ -666,8 +666,9 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
   @media (max-width: 768px) {
     .layout-container {
       grid-template-columns: minmax(0, 1fr);
-      padding: 24px 20px;
-      row-gap: 24px;
+      padding: var(--ny-layout-mobile-padding-block)
+        var(--ny-layout-mobile-padding-inline);
+      row-gap: var(--ny-space-6);
       align-content: start;
     }
 
@@ -693,18 +694,18 @@ const sidebarProps = { entry, headings, pathname: Astro.url.pathname };
     }
 
     :global(.left-region .profile-card) {
-      border-bottom: 1px solid var(--ny-color-border);
-      padding-bottom: 20px;
+      border-bottom: var(--ny-border);
+      padding-bottom: var(--ny-space-5);
     }
 
     :global(.mobile-footer) {
       display: block;
-      margin-top: 40px;
-      padding-top: 16px;
-      border-top: 1px solid var(--ny-color-border);
-      font-size: var(--ny-font-size-ui-micro);
+      margin-top: var(--ny-space-10);
+      padding-top: var(--ny-space-4);
+      border-top: var(--ny-border);
+      font-size: var(--ny-font-size-1);
       color: var(--ny-color-text-subtle);
-      line-height: 1.6;
+      line-height: var(--ny-line-height-compact);
     }
 
     :global(html[data-drawers-ready]) .mobile-menu-btn {
