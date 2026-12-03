@@ -11,8 +11,7 @@
     "check": "astro check && tsc -p tsconfig.json --noEmit",
     "test": "bun test",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "bump": "bun scripts/bump-version.ts"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.1",
