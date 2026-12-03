@@ -149,12 +149,13 @@ const page: Page<CollectionEntry<'posts'>> = {
         .map((animation) => animation.finished),
     );
     for (const selector of [
+      '.post-cover-container',
+      '.post-cover',
+      '.post-content',
       '.post-title',
       '.post-title a',
       '.post-meta',
       '.post-description',
-      '.post-cover-container',
-      '.post-cover',
     ]) {
       const a = original.querySelector(selector)!;
       const b = staticArticle.querySelector(selector)!;
@@ -175,6 +176,49 @@ const page: Page<CollectionEntry<'posts'>> = {
           styleA.getPropertyValue(property) ===
             styleB.getPropertyValue(property),
           `${selector} shares ${property}`,
+        );
+      }
+    }
+    assert(
+      getComputedStyle(original).flexDirection ===
+        getComputedStyle(staticArticle).flexDirection,
+      'Summary shares flex-direction',
+    );
+    assert(
+      getComputedStyle(original.querySelector('.post-cover-container')!)
+        .width ===
+        getComputedStyle(staticArticle.querySelector('.post-cover-container')!)
+          .width,
+      'Cover container shares width',
+    );
+    for (const [label, article] of [
+      ['Static summary', staticArticle],
+      ['Dynamic summary', original],
+    ] as const) {
+      const summaryRect = article.getBoundingClientRect();
+      const coverRect = article
+        .querySelector('.post-cover-container')!
+        .getBoundingClientRect();
+      const contentRect = article
+        .querySelector('.post-content')!
+        .getBoundingClientRect();
+      assert(
+        Math.abs(coverRect.width / coverRect.height - 16 / 9) < 0.05,
+        `${label} cover preserves 16:9 ratio`,
+      );
+      if (window.innerWidth > 1120) {
+        assert(
+          coverRect.right <= contentRect.left + 1 &&
+            Math.abs(coverRect.top - contentRect.top) <= 2 &&
+            coverRect.width >= 179 &&
+            coverRect.width <= 281,
+          `${label} places 180-280px cover left of content above 1120px`,
+        );
+      } else {
+        assert(
+          coverRect.bottom <= contentRect.top + 1 &&
+            Math.abs(coverRect.width - summaryRect.width) <= 2,
+          `${label} stacks full-width cover above content at or below 1120px`,
         );
       }
     }
@@ -379,6 +423,20 @@ const page: Page<CollectionEntry<'posts'>> = {
     }
     list.setPage({ currentPage: 999, items });
     assert(current() === '[6]', 'Out-of-range page clamps to the last page');
+    list.setPage({ items: [{ ...items[0], cover: undefined }] });
+    const coverless = articles()[0];
+    assert(
+      !coverless.querySelector('.post-cover-container'),
+      'Coverless summary removes the cover container',
+    );
+    const coverlessSummaryRect = coverless.getBoundingClientRect();
+    const coverlessContentRect = coverless
+      .querySelector('.post-content')!
+      .getBoundingClientRect();
+    assert(
+      Math.abs(coverlessContentRect.width - coverlessSummaryRect.width) <= 2,
+      'Coverless summary content spans the full width',
+    );
     list.setPage({ total: 0, items: [] });
     assert(
       articles().length === 0 &&
