@@ -317,7 +317,7 @@ import 'photoswipe/style.css';
     cursor: zoom-in;
   }
   .ny-image-open:focus-visible {
-    outline: 2px solid var(--ny-color-outline);
+    outline: var(--ny-focus-width) solid var(--ny-color-outline);
     outline-offset: -3px;
   }
   nayuta-image[data-state='error'] .ny-image-open {
@@ -330,13 +330,13 @@ import 'photoswipe/style.css';
     --pswp-icon-color: var(--ny-color-text);
     color: var(--ny-color-text);
     font-family: var(--ny-font-ui);
-    font-size: var(--ny-font-size-ui);
+    font-size: var(--ny-font-size-4);
   }
   .pswp--nayuta .pswp__scroll-wrap {
     touch-action: none;
   }
   .pswp--nayuta .pswp__caption:focus-visible {
-    outline: 2px solid var(--ny-color-outline);
+    outline: var(--ny-focus-width) solid var(--ny-color-outline);
     outline-offset: 2px;
   }
   .pswp--nayuta .pswp__preloader {
@@ -359,7 +359,7 @@ import 'photoswipe/style.css';
     width: auto;
     height: auto;
     min-height: 36px;
-    padding: 6px 10px;
+    padding: var(--ny-space-1-5) var(--ny-space-2-5);
     margin: 0;
     border: 0;
     border-radius: 0;
@@ -376,7 +376,7 @@ import 'photoswipe/style.css';
     text-underline-offset: 3px;
   }
   .pswp--nayuta .pswp__button:focus-visible {
-    outline: 2px solid currentColor;
+    outline: var(--ny-focus-width) solid currentColor;
     outline-offset: 3px;
   }
   .pswp--nayuta .pswp__button:disabled {
@@ -415,7 +415,7 @@ import 'photoswipe/style.css';
     overflow-wrap: anywhere;
     color: var(--ny-color-text-muted);
     line-height: var(--ny-line-height-compact);
-    padding: 4px;
+    padding: var(--ny-space-1);
   }
   .pswp--nayuta .pswp__img {
     border-radius: var(--ny-radius-md);
@@ -451,12 +451,12 @@ import 'photoswipe/style.css';
   }
   @media (max-width: 768px) {
     .pswp--nayuta .pswp__top-bar {
-      gap: 4px;
+      gap: var(--ny-space-1);
     }
     .pswp--nayuta .pswp__button {
       min-height: 44px;
-      padding: 8px;
-      font-size: var(--ny-font-size-ui-small);
+      padding: var(--ny-space-2);
+      font-size: var(--ny-font-size-3);
     }
   }
   @media (prefers-reduced-motion: reduce) {

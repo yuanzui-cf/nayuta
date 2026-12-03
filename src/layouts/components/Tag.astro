@@ -22,11 +22,14 @@ const Element = href ? 'a' : 'span';
     display: inline-block;
     max-width: 100%;
     overflow-wrap: anywhere;
-    font-size: var(--ny-tag-font-size, var(--ny-font-size-ui-micro));
+    font-size: var(
+      --ny-tag-font-size,
+      var(--ny-tag-default-font-size, var(--ny-font-size-1))
+    );
     background-color: var(--ny-color-surface-container);
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-border);
     color: var(--ny-color-text-muted);
-    padding: 2px 6px;
+    padding: var(--ny-space-0-5) var(--ny-space-1-5);
     border-radius: var(--ny-radius-xs);
     cursor: pointer;
     text-decoration: none;
@@ -38,7 +41,7 @@ const Element = href ? 'a' : 'span';
   }
 
   .tag-item:focus-visible {
-    outline: 2px solid var(--ny-color-outline);
+    outline: var(--ny-focus-width) solid var(--ny-color-outline);
     outline-offset: 2px;
   }
 </style>

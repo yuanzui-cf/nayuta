@@ -16,8 +16,10 @@ const Element = href ? 'a' : 'div';
 <style>
   .card {
     background-color: var(--ny-color-surface);
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-card-border-width) var(--ny-border-style)
+      var(--ny-color-border);
     border-radius: var(--ny-radius-md);
+    box-shadow: var(--ny-card-shadow);
     text-decoration: none;
     color: inherit;
   }

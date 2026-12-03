@@ -51,7 +51,7 @@ const template = !item;
 <style>
   .post-summary {
     overflow-wrap: anywhere;
-    border-bottom: 1px solid var(--ny-color-border);
+    border-bottom: var(--ny-border);
     padding-bottom: var(--ny-space-6);
     display: flex;
     flex-direction: row;
@@ -64,7 +64,7 @@ const template = !item;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: calc(var(--ny-space-3) / 2);
+    gap: var(--ny-space-1-5);
   }
 
   .post-summary:last-child {
@@ -77,15 +77,15 @@ const template = !item;
   }
 
   :global(.post-list) .post-title {
-    --ny-badge-font-size: var(--ny-font-size-ui-small);
+    --ny-badge-default-font-size: var(--ny-font-size-3);
 
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: var(--ny-space-2);
-    font-size: var(--ny-font-size-heading);
+    font-size: var(--ny-font-size-9);
     line-height: var(--ny-line-height-heading);
-    font-weight: 700;
+    font-weight: var(--ny-font-weight-bold);
     border-bottom: 0 !important;
     margin-top: 0 !important;
     margin-bottom: var(--ny-space-1);
@@ -102,7 +102,7 @@ const template = !item;
   }
 
   .post-meta {
-    font-size: var(--ny-font-size-meta);
+    font-size: var(--ny-font-size-4);
     line-height: var(--ny-line-height-compact);
     color: var(--ny-color-text-subtle);
     display: flex;
@@ -115,7 +115,7 @@ const template = !item;
     width: clamp(180px, 30%, 280px);
     border-radius: var(--ny-radius-md);
     overflow: hidden;
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-border);
     aspect-ratio: 16 / 9;
     margin-bottom: 0;
     background-color: var(--ny-color-surface-container);
@@ -141,7 +141,7 @@ const template = !item;
 
   :global(.post-list) .post-description {
     color: var(--ny-color-text-muted);
-    font-size: var(--ny-font-size-prose);
+    font-size: var(--ny-font-size-6);
     line-height: var(--ny-line-height-prose);
     margin-top: var(--ny-space-2);
     margin-bottom: 0;

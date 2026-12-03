@@ -1,5 +1,4 @@
 :root {
-  --ny-color-danger: #f87171;
   --ny-color-bg: #1c0811;
   --ny-color-surface: #260f1b;
   --ny-color-surface-container: #361727;
@@ -9,9 +8,22 @@
   --ny-color-text-subtle: #b37495;
   --ny-color-primary: #ff6699;
   --ny-color-primary-hover: #ff80ab;
-  --ny-color-primary-active: #cc3366;
-  --ny-color-primary-text: #ffffff;
+  --ny-color-primary-active: #dc4f80;
+  --ny-color-primary-text: #1c0811;
   --ny-color-border: #4d1d35;
   --ny-color-outline: #ff99bc;
-  --ny-color-shadow: rgba(0, 0, 0, 0.5);
+
+  --ny-font-ui: system-ui, sans-serif;
+  --ny-font-prose: system-ui, sans-serif;
+  --ny-font-size-8: 1.3125rem;
+  --ny-letter-spacing-ui: normal;
+  --ny-space-unit: 5px;
+  --ny-radius-xs: 4px;
+  --ny-radius-sm: 8px;
+  --ny-radius-md: 14px;
+  --ny-radius-lg: 18px;
+  --ny-radius-xl: 24px;
+  --ny-card-shadow: 0 4px 16px var(--ny-color-shadow);
+  --ny-control-hover-shadow: 0 0 8px
+    color-mix(in srgb, var(--ny-color-primary) 40%, transparent);
 }

@@ -17,13 +17,16 @@ const { class: className = '', variant = 'default' } = Astro.props;
   .badge {
     display: inline-flex;
     align-items: center;
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-border);
     border-radius: var(--ny-radius-xs);
     color: var(--ny-color-text-muted);
     background-color: var(--ny-color-surface-container);
-    font-size: var(--ny-badge-font-size, var(--ny-font-size-ui-micro));
-    line-height: 1.4;
-    padding: 1px 6px;
+    font-size: var(
+      --ny-badge-font-size,
+      var(--ny-badge-default-font-size, var(--ny-font-size-1))
+    );
+    line-height: var(--ny-line-height-heading);
+    padding: 1px var(--ny-space-1-5);
     vertical-align: middle;
   }
 
@@ -33,7 +36,7 @@ const { class: className = '', variant = 'default' } = Astro.props;
     padding: 0;
     color: var(--ny-color-text-subtle);
     background-color: transparent;
-    font-weight: 500;
+    font-weight: var(--ny-font-weight-medium);
     text-transform: lowercase;
     white-space: nowrap;
   }

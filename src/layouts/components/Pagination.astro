@@ -262,8 +262,8 @@ const visiblePages = getVisiblePages(currentPage, lastPage);
     gap: var(--ny-space-1) var(--ny-space-2);
     margin-block: var(--ny-space-6);
     font-family: var(--ny-font-ui);
-    font-size: var(--ny-font-size-meta);
-    font-weight: 400;
+    font-size: var(--ny-font-size-4);
+    font-weight: var(--ny-font-weight-normal);
     line-height: var(--ny-line-height-ui);
   }
 
@@ -299,7 +299,7 @@ const visiblePages = getVisiblePages(currentPage, lastPage);
     border: 0;
     padding: 0;
     color: var(--ny-color-text-muted);
-    font-weight: 400;
+    font-weight: var(--ny-font-weight-normal);
     text-decoration: none;
     white-space: nowrap;
   }
@@ -309,13 +309,13 @@ const visiblePages = getVisiblePages(currentPage, lastPage);
   }
 
   .pagination a.pagination-control:focus-visible {
-    outline: calc(var(--ny-space-1) / 2) solid var(--ny-color-outline);
+    outline: var(--ny-focus-width) solid var(--ny-color-outline);
     outline-offset: var(--ny-space-1);
   }
 
   .pagination .pagination-control[aria-current='page'] {
     color: var(--ny-color-text);
-    font-weight: 700;
+    font-weight: var(--ny-font-weight-bold);
   }
 
   .pagination-gap {

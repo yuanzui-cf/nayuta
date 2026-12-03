@@ -18,7 +18,7 @@ Prefer existing dependencies, semantic HTML, and native browser APIs.
 | `src/templates/`          | Template definitions, registration, metadata schemas, and body presentation.      |
 | `src/widgets/sidebar/`    | Sidebar widgets and their composition helpers, also used inside drawers.          |
 | `src/widgets/article/`    | Public MDX components such as `Callout` and `TableContainer`.                     |
-| `src/assets/styles/`      | Global style tokens and theme palettes.                                           |
+| `src/assets/styles/`      | Global styles, shared tokens, and selectable themes.                              |
 | `src/assets/utils/`       | Logic actually shared by multiple build-time or browser consumers.                |
 | `src/types/`              | Shared TypeScript contracts.                                                      |
 | `src/content/`            | Authored content, local sidebar components, and colocated assets.                 |
@@ -102,11 +102,13 @@ content metadata before consuming it.
 
 ## Styling
 
-Use vanilla CSS in Astro `<style>` blocks for component styles. Shared typography,
-spacing, and layout tokens live in `global.css`; palette tokens live in
-`themes/*.css`. Reuse the semantic `--ny-*` variables described in
-[Visual design](design.md), and keep local dimensions local when no shared token
-exists. Add shared tokens when they represent a reusable design decision.
+Use vanilla CSS in Astro `<style>` blocks for component styles. `global.css`
+imports `tokens.css` and `themes/nayuta.css` into the `nayuta-defaults` cascade
+layer. `head-base.astro` loads the selected theme outside that layer, so its
+declarations override the defaults regardless of stylesheet order. The default
+`nayuta` already comes from the layer. Reuse the documented `--ny-*` variables
+from [Visual design](design.md). Add a shared token when a dimension or style
+represents a reusable design decision.
 
 Keep global selectors limited to document styles or deliberate layout boundaries.
 Use `:global(...)` when scoped styles must reach rendered Markdown or slotted

@@ -35,18 +35,20 @@ const permalink = new URL(pathname, config.site_url).href;
   .copyright-card {
     margin-top: var(--ny-space-6);
     padding: var(--ny-space-4);
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-card-border-width) var(--ny-border-style)
+      var(--ny-color-border);
     border-radius: var(--ny-radius-md);
     background-color: var(--ny-color-surface);
+    box-shadow: var(--ny-card-shadow);
     color: var(--ny-color-text-muted);
-    font-size: var(--ny-font-size-ui);
+    font-size: var(--ny-font-size-4);
     line-height: var(--ny-line-height-ui);
   }
 
   .card-title {
     margin: 0 0 var(--ny-space-3);
     color: var(--ny-color-text);
-    font-weight: 700;
+    font-weight: var(--ny-font-weight-bold);
   }
 
   dl {

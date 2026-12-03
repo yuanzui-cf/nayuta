@@ -14,9 +14,7 @@ const displayHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
     {
       displayHeadings.length > 0 ? (
         displayHeadings.map((h) => (
-          <div
-            style={`padding-left: ${(h.depth - 2) * 12}px; margin-bottom: 6px;`}
-          >
+          <div class:list={['toc-item', { 'toc-child': h.depth === 3 }]}>
             <a href={`#${h.slug}`} class="toc-link">
               {h.text}
             </a>
@@ -31,9 +29,17 @@ const displayHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 <style>
   .widget-content-simple {
-    font-size: var(--ny-font-size-ui-small);
+    font-size: var(--ny-font-size-3);
     color: var(--ny-color-text-muted);
     line-height: 1.7;
+  }
+
+  .toc-item {
+    margin-bottom: var(--ny-space-1-5);
+  }
+
+  .toc-child {
+    padding-left: var(--ny-space-3);
   }
 
   .toc-link {

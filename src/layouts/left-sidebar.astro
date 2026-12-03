@@ -34,7 +34,7 @@ const {
   .left-region {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: var(--ny-space-7);
   }
 
   .left-header {
@@ -44,14 +44,14 @@ const {
   .left-sidebar-content {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: var(--ny-space-7);
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--ny-color-border) transparent;
-    padding-right: 6px;
+    padding-right: var(--ny-space-1-5);
   }
 
   .left-sidebar-content::-webkit-scrollbar {

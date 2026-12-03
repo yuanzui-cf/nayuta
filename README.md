@@ -25,14 +25,14 @@ _A Sister's All You Need_ (妹さえいればいい。).
 
 ## Features
 
-- **Reading-focused typography:** JetBrains Mono and Fira Code, with separate
-  scales for prose and compact interface text.
+- **Reading-focused typography:** a shared size scale with separate fonts for
+  prose, interface text, and code.
 - **Responsive layout:** optional side columns, mobile drawers, and keyboard
   navigation with a no-JavaScript fallback.
-- **Five color palettes:** `nayuta`, `nayuta-aqua`, `midnight-blue`, `oled-dark`,
-  and `sakura-pink`, selected in the site configuration.
+- **Five visual themes:** choose a palette, typography, spacing, and component
+  style together in the site configuration.
 - **Images and lightbox:** lazy loading, theme-colored placeholders, decoded image
-  reveal, and a keyboard/touch image viewer styled for every palette.
+  reveal, and a keyboard/touch image viewer styled for every theme.
 - **Astro content collections:** Markdown/MDX posts, authored Astro pages, and
   validated metadata.
 - **Automatic reading time:** build-time estimates for CJK and Latin text.
@@ -121,12 +121,49 @@ const config: Config = {
 export default config;
 ```
 
-The checked-in default is `nayuta`; all five bundled palettes are dark.
 `site_url` must be an absolute HTTP(S) URL. `postsPerPage` controls post and tag
 archives and search results, and defaults to 10 when omitted.
 The checked-in configuration shows a post copyright card using `CC BY-NC-SA 4.0`.
 Set `copyright.enabled` to `false` to hide cards site-wide. When enabled, set
 `copyright.license` to a supported Creative Commons 4.0 license.
+
+### Themes
+
+Set `theme` in `src/config.ts` to the stylesheet name without `.css`.
+When `theme` is omitted, Nayuta uses `nayuta`.
+
+| Theme           | Style                                                                     |
+| --------------- | ------------------------------------------------------------------------- |
+| `nayuta`        | Classic monospace blog with charcoal surfaces and blue accents.           |
+| `nayuta-aqua`   | Compact terminal notes with cyan accents, tighter gaps, and small radii.  |
+| `midnight-blue` | Long-form reading with serif prose and a narrower text column.            |
+| `oled-dark`     | Flat grayscale surfaces on pure black with near-square cards.             |
+| `sakura-pink`   | Soft plum surfaces, sans-serif text, generous spacing, and rounded cards. |
+
+For a custom theme, add `src/assets/styles/themes/my-reading.css` and set
+`theme: 'my-reading'`. Declare the tokens you want to change. Any omitted token,
+including colors, uses Nayuta's default value.
+
+```css
+:root {
+  --ny-font-prose: Georgia, 'Songti SC', serif;
+  --ny-font-size-6: 1.0625rem;
+  --ny-line-height-prose: 1.85;
+  --ny-prose-max-width: 66ch;
+  --ny-space-unit: 5px;
+  --ny-radius-md: 6px;
+  --ny-card-border-width: 0px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --ny-layout-mobile-padding-inline: 16px;
+  }
+}
+```
+
+See the [style token reference](docs/develop/design.md) for the full scale and
+the mapping from older font-size tokens.
 
 ## Content
 

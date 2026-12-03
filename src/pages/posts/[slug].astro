@@ -116,7 +116,7 @@ const breadcrumbs = [
 
 <style>
   :global(.prose) .page-title {
-    --ny-badge-font-size: var(--ny-font-size-meta);
+    --ny-badge-default-font-size: var(--ny-font-size-4);
 
     display: flex;
     align-items: center;
@@ -126,16 +126,16 @@ const breadcrumbs = [
 
   :global(.prose) .post-meta {
     color: var(--ny-color-text-subtle);
-    font-size: var(--ny-font-size-meta);
+    font-size: var(--ny-font-size-4);
     line-height: var(--ny-line-height-compact);
     margin-bottom: var(--ny-space-5);
   }
 
   .post-tags {
-    --ny-tag-font-size: var(--ny-font-size-meta);
+    --ny-tag-default-font-size: var(--ny-font-size-4);
     margin-top: var(--ny-space-6);
     padding-top: var(--ny-space-4);
-    border-top: 1px solid var(--ny-color-border);
+    border-top: var(--ny-border);
   }
 
   .post-tags ul {
@@ -155,10 +155,10 @@ const breadcrumbs = [
   /* Premium post-specific cover styles */
   .post-cover-container {
     width: 100%;
-    margin: 16px 0 28px 0;
+    margin: var(--ny-space-4) 0 var(--ny-space-7) 0;
     border-radius: var(--ny-radius-lg);
     overflow: hidden;
-    border: 1px solid var(--ny-color-border);
+    border: var(--ny-border);
     aspect-ratio: 16 / 9;
     background-color: var(--ny-color-surface-container);
     box-shadow: 0 8px 30px var(--ny-color-shadow);
